@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("es-es") ) then return end
+
+marauth.language:Register("es-es", {
+    ["hud.category.interface"] = "Interfaz",
+    ["hud.option.effects"] = "Efectos de shader del HUD",
+    ["hud.option.video_mode"] = "Modo de vídeo",
+    ["hud.shader.none.name"] = "Ninguno",
+    ["hud.shader.none.description"] = "La capa se dibuja directamente en la pantalla. Sin render target, sin blit, sin coste.",
+    ["hud.shader.curve.name"] = "Curvo",
+    ["hud.shader.curve.description"] = "La superficie se curva hacia el espectador: el centro retrocede y los bordes se inclinan hacia dentro.",
+    ["hud.shader.barrel.name"] = "Barril",
+    ["hud.shader.barrel.description"] = "La superficie se abomba alejándose del espectador, como la pantalla de un tubo de imagen, y redondea las esquinas.",
+    ["hud.shader.cylinder.name"] = "Cilíndrico",
+    ["hud.shader.cylinder.description"] = "Doblado solo alrededor de un eje vertical, de modo que las columnas siguen rectas mientras los lados avanzan y se recortan.",
+    ["hud.shader.crt.name"] = "Tubo de rayos catódicos",
+    ["hud.shader.crt.description"] = "Una pantalla de cristal abombada con líneas de barrido, error de convergencia en los laterales y parpadeo de la red eléctrica.",
+    ["hud.shader.hologram.name"] = "Holograma",
+    ["hud.shader.hologram.description"] = "Luz proyectada: franjas cromáticas, una banda que recorre la imagen hacia abajo y un parpadeo irregular.",
+    ["hud.shader.glass.name"] = "Cristal iluminado",
+    ["hud.shader.glass.description"] = "Luz sobre cristal plano: un halo suave, líneas de barrido tenues y un barrido lento. No mueve nada, así que los paneles anclados al mundo pueden usarlo.",
+    ["hud.shader.glitch.name"] = "Pantalla averiada",
+    ["hud.shader.glitch.description"] = "Una superficie curva interrumpida por ráfagas de desgarro horizontal y separación de color.",
+    ["hud.shader.focus.name"] = "Enfoque suave",
+    ["hud.shader.focus.description"] = "Un panel curvo cuyo centro se mantiene nítido mientras la periferia se desenfoca.",
+})

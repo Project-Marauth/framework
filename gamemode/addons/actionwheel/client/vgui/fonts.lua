@@ -1,0 +1,8 @@
+marauth.fonts:Create("marauth.actionwheel.segment", "DIN Pro Bold", 6)
+marauth.fonts:Create("marauth.actionwheel.item", "DIN Pro Regular", 6)
+marauth.fonts:Create("marauth.actionwheel.header", "DIN Pro Bold", 6)
+marauth.fonts:Create("marauth.actionwheel.name", "DIN Pro Bold", 12)
+marauth.fonts:Create("marauth.actionwheel.tag", "DIN Pro Bold", 5)
+marauth.fonts:Create("marauth.actionwheel.pager", "DIN Pro Regular", 6)
+marauth.fonts:Create("marauth.actionwheel.ghost", "DIN Pro Bold", 48)
+marauth.fonts:Create("marauth.actionwheel.hint", "DIN Pro Regular", 6)

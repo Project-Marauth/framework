@@ -1,0 +1,12 @@
+{
+    "title": "Project: Marauth",
+    "type": "servercontent",
+    "tags": [ "roleplay" ],
+    "ignore": [
+        "*.md",
+        "*.psd",
+        "*.txt",
+        "*.aup3",
+        "*.sw.vtx"
+    ]
+}

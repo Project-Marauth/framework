@@ -1,0 +1,11 @@
+Nameplate icons from https://game-icons.net/
+License: Creative Commons Attribution 3.0 Unported
+https://creativecommons.org/licenses/by/3.0/
+White-on-transparent PNG variants, provided by Game-icons.net.
+
+ammo-box.png - sbed - https://game-icons.net/1x1/sbed/ammo-box.html
+cardboard-box.png - Delapouite - https://game-icons.net/1x1/delapouite/cardboard-box.html
+meal.png - Delapouite - https://game-icons.net/1x1/delapouite/meal.html
+metal-bar.png - Lorc - https://game-icons.net/1x1/lorc/metal-bar.html
+papers.png - Lorc - https://game-icons.net/1x1/lorc/papers.html
+coins.png - Delapouite - https://game-icons.net/1x1/delapouite/coins.html

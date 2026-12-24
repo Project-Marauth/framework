@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("pl") ) then return end
+
+marauth.language:Register("pl", {
+    ["entities.hands.privilege.punch.description"] = "Pozwala graczowi uderzać z uniesionymi rękami.",
+    ["entities.hands.privilege.punch.name"] = "Uderzanie rękami",
+    ["entities.item.broken"] = "Zepsuty",
+    ["entities.item.condition"] = "Stan: {1}%",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "Nieznany przedmiot",
+    ["entities.lootable.container"] = "Pojemnik",
+    ["entities.lootable.state.locked"] = "Zamknięty",
+    ["entities.lootable.state.lootable"] = "Do przeszukania",
+    ["entities.lootable.state.searched"] = "Przeszukany",
+    ["entities.lootable.use.force_open"] = "Wyważ",
+    ["entities.lootable.use.search"] = "Przeszukaj",
+    ["entities.marauth_base_bench.information"] = "Warsztat do wytwarzania przedmiotów, naprawy broni i innych zajęć związanych z rozwojem i przetrwaniem w mieście.",
+    ["entities.marauth_base_bench.name"] = "Bazowy warsztat",
+    ["entities.marauth_base_currency.information"] = "Służy jako bazowy przedmiot dla walut.",
+    ["entities.marauth_base_currency.name"] = "Baza waluty",
+    ["entities.marauth_base_item.name"] = "Przedmiot",
+    ["entities.marauth_base_lootable.information"] = "Pojemnik do przeszukania, który można znaleźć w całym mieście, z przedmiotami i zasobami do zebrania.",
+    ["entities.marauth_base_lootable.name"] = "Bazowy pojemnik",
+    ["entities.marauth_hands.instructions"] = "Główny: podnieś, rzuć, uderz. Dodatkowy: odłóż, zapukaj, popchnij. Przytrzymaj przeładowanie, aby unieść pięści.",
+    ["entities.marauth_hands.name"] = "Ręce",
+    ["entities.marauth_hands.purpose"] = "Noś rzeczy, pukaj do drzwi i uderzaj z uniesionymi pięściami.",
+    ["entities.marauth_spawn_marker.name"] = "Znacznik odrodzenia Marauth",
+})

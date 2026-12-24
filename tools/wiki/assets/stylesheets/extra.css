@@ -1,0 +1,91 @@
+@font-face {
+  font-family: "DIN Pro";
+  src: url("../fonts/dinpro.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DIN Pro";
+  src: url("../fonts/dinpro_bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DIN Condensed";
+  src: url("../fonts/dinpro_condensedbold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+  --md-default-bg-color: #0a0c0e;
+  --md-default-fg-color: #d9dcdf;
+  --md-default-fg-color--light: #a6adb4;
+  --md-default-fg-color--lighter: #59616a;
+  --md-default-fg-color--lightest: #252a30;
+  --md-primary-fg-color: #101316;
+  --md-primary-bg-color: #f5f5f5;
+  --md-accent-fg-color: #ff862c;
+  --md-typeset-a-color: #ff9c55;
+  --md-code-bg-color: #14181c;
+  --md-code-fg-color: #e1e5e9;
+  --md-footer-bg-color: #101316;
+  --md-footer-bg-color--dark: #080a0c;
+  --md-text-font: "DIN Pro", "Segoe UI", sans-serif;
+  --md-code-font: "Cascadia Code", Consolas, monospace;
+}
+.md-grid { max-width: 76rem; }
+.md-header { border-top: 2px solid #ff862c; box-shadow: none; }
+.md-header__title { font-weight: 700; letter-spacing: .025em; }
+.md-tabs { background: #101316; border-bottom: 1px solid #30353b; }
+.md-tabs__link { text-transform: uppercase; letter-spacing: .12em; font-size: .65rem; font-weight: 700; }
+.md-tabs__item--active .md-tabs__link { color: #ff862c; }
+.md-search__form { border: 1px solid #40464d; border-radius: 0; background: #080a0c; }
+.md-main__inner { margin-top: 1.8rem; }
+.md-sidebar { font-size: .72rem; }
+.md-nav__title { color: #f5f5f5; background: transparent !important; box-shadow: none !important; }
+.md-nav__item--section > .md-nav__link { text-transform: uppercase; letter-spacing: .08em; font-size: .6rem; color: #8d969e; }
+.md-nav__link { padding: .15rem 0; }
+.md-nav__link--active { color: #ff862c; }
+.md-nav--secondary { border-left: 1px solid #30353b; }
+.md-typeset { font-size: .85rem; line-height: 1.75; }
+.md-typeset h1 { color: #fff; font-family: "DIN Condensed", sans-serif; font-weight: 700; font-size: 2.7rem; line-height: 1.12; margin-bottom: 1rem; }
+.md-typeset h2 { color: #fff; font-weight: 700; border-bottom: 1px solid #30353b; padding-bottom: .45rem; }
+.md-typeset h3 { color: #f2f3f4; font-weight: 700; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3 { overflow-wrap: anywhere; }
+.md-typeset code { border-radius: 0; }
+.md-typeset pre { border: 1px solid #30353b; }
+.md-typeset table:not([class]) { border: 1px solid #30353b; border-radius: 0; background: #101316; font-size: .75rem; }
+.md-typeset table:not([class]) th { background: #1b2025; color: #fff; }
+.md-typeset table:not([class]) td { border-top: 1px solid #30353b; }
+.md-typeset .admonition, .md-typeset details { border-radius: 0; background: #14181c; box-shadow: none; }
+.md-typeset a:hover { color: #fff; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #ff862c; outline-offset: 4px; }
+.md-top { border-radius: 0; }
+.wiki-hero { position: relative; padding: 2.5rem 2rem; margin-bottom: 1.5rem; border: 1px solid #30353b; border-left: 3px solid #ff862c; background: linear-gradient(120deg, #1d2227, #101316 75%); }
+.md-typeset .wiki-eyebrow { color: #aab2ba; font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 1.4rem; }
+.md-typeset .wiki-hero h1 { font-size: clamp(3.2rem, 6vw, 5.5rem); text-transform: uppercase; letter-spacing: .025em; margin: 0; text-shadow: 2px 2px #0006; }
+.wiki-hero h1 span { color: #ff862c; }
+.wiki-hero > p:not(.wiki-eyebrow) { max-width: 32rem; color: #b6bec5; margin: 1.2rem 0 1.6rem; }
+.md-typeset .wiki-button { display: inline-block; padding: .65rem 1rem; margin: 0 .5rem .5rem 0; border: 2px solid #ff862c; background: #ff862c; color: #0a0c0e; font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.md-typeset .wiki-button-secondary { background: transparent; color: #fff; border-color: #727980; }
+.md-typeset .wiki-button:hover { background: #fff; color: #0a0c0e; border-color: #fff; }
+.wiki-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-bottom: 2.5rem; }
+.md-typeset .wiki-sections > a { display: block; padding: 1.2rem; border: 1px solid #30353b; background: #101316; color: #d9dcdf; }
+.wiki-sections > a:hover { border-color: #ff862c; background: #191d21; }
+.wiki-sections span { display: block; color: #ff9c55; font-size: .6rem; text-transform: uppercase; letter-spacing: .12em; }
+.wiki-sections strong { display: block; margin-top: .6rem; color: #fff; font-size: 1.25rem; }
+.md-typeset .wiki-sections p { margin: .4rem 0 0; color: #a6adb4; font-size: .75rem; line-height: 1.6; }
+@media (max-width: 76.234375em) {
+  .md-nav--primary .md-nav__title { background: #101316 !important; }
+  .md-nav--primary .md-nav__title ~ .md-nav__list { background: #0a0c0e; }
+}
+@media (max-width: 40em) {
+  .wiki-hero { padding: 1.5rem 1.1rem; }
+  .wiki-sections { grid-template-columns: 1fr; }
+  .md-header__title { font-size: .75rem; }
+}
+@media print {
+  .wiki-hero, .md-typeset .wiki-sections > a { background: transparent; color: #000; }
+  .wiki-hero h1 span, .wiki-sections strong, .wiki-sections span, .wiki-sections p { color: #000; }
+}

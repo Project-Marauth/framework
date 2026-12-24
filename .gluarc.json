@@ -1,0 +1,36 @@
+{
+  "workspace": {
+    "library": [
+      {
+        "path": "*"
+      }
+    ]
+  },
+  "diagnostics": {
+    "globals": [
+      "MARAUTH_TYPE_NOTICE",
+      "MARAUTH_TYPE_INFO",
+      "MARAUTH_TYPE_WARNING",
+      "MARAUTH_TYPE_TIP",
+      "MARAUTH_TYPE_SUCCESS",
+      "MARAUTH_TYPE_ALERT",
+      "MARAUTH_TYPE_ERROR",
+      "MARAUTH_TYPE_ADMIN",
+      "MARAUTH_TYPE_PUSH",
+      "FACTION",
+      "CLASS",
+      "ITEM",
+      "mysqloo",
+      "reqwest",
+      "Auris",
+      "gWeather"
+    ]
+  },
+  "format": {
+    "styleOverrides": {
+      "quote_style": "double",
+      "trailing_table_separator": "never"
+    },
+    "preset": "custom"
+  }
+}

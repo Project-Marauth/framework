@@ -1,0 +1,8 @@
+marauth.fonts:Create("marauth.credits.section", "DIN Pro Bold", 10)
+marauth.fonts:Create("marauth.credits.name", "DIN Pro Bold", 13)
+marauth.fonts:Create("marauth.credits.role", "DIN Pro Regular", 8)
+marauth.fonts:Create("marauth.credits.url", "DIN Pro Regular", 7, { italic = true })
+marauth.fonts:Create("marauth.credits.ghost", "DIN Pro Bold", 20)
+marauth.fonts:Create("marauth.credits.button", "DIN Pro Medium", 7)
+marauth.fonts:Create("marauth.credits.wordmark", "DIN Pro Bold", 22)
+marauth.fonts:Create("marauth.credits.tagline", "DIN Pro Regular", 8, { italic = true })

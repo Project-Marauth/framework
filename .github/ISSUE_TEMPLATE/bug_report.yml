@@ -1,0 +1,114 @@
+name: Bug report
+description: Something in the framework does not work as expected.
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you submit, search the existing issues to check whether this has already been reported.
+
+        Do not report security problems here. Issues are public. Exploits, vulnerabilities and data leaks go to [SECURITY.md](https://github.com/Project-Marauth/framework/blob/master/SECURITY.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: Framework version
+      description: 'The version is shown in the console on boot, for example v0.4.07.'
+      placeholder: "v0.4.07"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: realm
+    attributes:
+      label: Realm
+      description: Where does the problem happen?
+      options:
+        - Server
+        - Client
+        - Shared
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the framework is affected?
+      options:
+        - Characters
+        - Inventory
+        - Factions/classes
+        - UI/HUD
+        - Networking
+        - Persistence/database
+        - Addons/loading
+        - Commands
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What is the problem?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps, starting from a fresh server start.
+      placeholder: |
+        1. Start the server with the schema as gamemode.
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen?
+    validations:
+      required: false
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead?
+    validations:
+      required: false
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output or errors
+      description: Paste any `[MARAUTH]` warnings, errors or Lua stack traces.
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Schema and addons in use
+      description: Name the schema, its version and any third-party addons you ran alongside the framework.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I searched the existing issues and could not find this problem reported.
+          required: true
+        - label: I reproduced this on a clean install, or with third-party addons disabled.
+          required: true

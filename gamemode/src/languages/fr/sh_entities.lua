@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("fr") ) then return end
+
+marauth.language:Register("fr", {
+    ["entities.hands.privilege.punch.description"] = "Permet à un joueur de frapper les mains levées.",
+    ["entities.hands.privilege.punch.name"] = "Frapper avec les mains",
+    ["entities.item.broken"] = "Cassé",
+    ["entities.item.condition"] = "État : {1} %",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "Objet inconnu",
+    ["entities.lootable.container"] = "Conteneur",
+    ["entities.lootable.state.locked"] = "Verrouillé",
+    ["entities.lootable.state.lootable"] = "Fouillable",
+    ["entities.lootable.state.searched"] = "Fouillé",
+    ["entities.lootable.use.force_open"] = "Forcer",
+    ["entities.lootable.use.search"] = "Fouiller",
+    ["entities.marauth_base_bench.information"] = "Un établi pour fabriquer des objets, réparer des armes et mener d'autres activités liées à la progression et à la survie en ville.",
+    ["entities.marauth_base_bench.name"] = "Établi de base",
+    ["entities.marauth_base_currency.information"] = "Sert d'objet de base pour les monnaies.",
+    ["entities.marauth_base_currency.name"] = "Base de monnaie",
+    ["entities.marauth_base_item.name"] = "Objet",
+    ["entities.marauth_base_lootable.information"] = "Un conteneur fouillable présent partout en ville, contenant des objets et des ressources à récupérer.",
+    ["entities.marauth_base_lootable.name"] = "Conteneur de base",
+    ["entities.marauth_hands.instructions"] = "Principal : ramasser, lancer, frapper. Secondaire : poser, frapper à la porte, pousser. Maintenez Recharger pour lever les poings.",
+    ["entities.marauth_hands.name"] = "Mains",
+    ["entities.marauth_hands.purpose"] = "Portez des objets, frappez aux portes et cognez poings levés.",
+    ["entities.marauth_spawn_marker.name"] = "Marqueur d'apparition Marauth",
+})

@@ -1,0 +1,58 @@
+name: Build Wiki
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "gamemode/**"
+      - "manuals/**"
+      - "home.md"
+      - "tools/generate_docs.py"
+      - "tools/wiki/**"
+      - "tools/requirements.txt"
+      - "wrangler.jsonc"
+      - ".github/workflows/build-wiki.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-wiki
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and deploy wiki.project-marauth.com
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+
+      - name: Install MkDocs
+        run: pip install -r tools/requirements.txt
+
+      - name: Generate documentation
+        run: python tools/generate_docs.py
+
+      - name: Build site
+        # --strict turns MkDocs warnings (broken links, orphaned pages) into failures.
+        run: python -m mkdocs build --strict
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # The action defaults to wrangler 3.x, which rejects an assets-only Worker with
+          # "Missing entry-point". Assets without a `main` script need wrangler 4.
+          wranglerVersion: "4.118.0"
+          command: deploy

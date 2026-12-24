@@ -1,0 +1,21 @@
+# Local agent instructions and tooling.
+/.claude/
+/.agents/
+CLAUDE.md
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+[Ss][Kk][Ii][Ll][Ll].[Mm][Dd]
+
+# Local tests and Python caches.
+/tools/tests/
+/tools/test_*
+/tools/fixtures/
+/tools/shaders/warp_probe.py
+__pycache__/
+*.py[cod]
+
+# Generated documentation and wiki output.
+/docs/
+/site/
+
+# Native module build output.
+/tools/native/build/

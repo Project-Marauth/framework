@@ -1,0 +1,7 @@
+marauth.fonts:Create("marauth.zone.title", "DIN Pro Bold", 9, { italic = true })
+marauth.fonts:Create("marauth.zone.time", "DIN Pro Medium", 8)
+marauth.fonts:Create("marauth.zone.debug", "DIN Pro Medium", 6)
+marauth.fonts:Create("marauth.zone.editor.body", "DIN Pro Regular", 8)
+marauth.fonts:Create("marauth.zone.editor.heading", "DIN Pro Bold", 9)
+marauth.fonts:Create("marauth.zone.editor.title", "DIN Pro Bold", 14)
+marauth.fonts:Create("marauth.zone.editor.ghost", "DIN Pro Bold", 32)

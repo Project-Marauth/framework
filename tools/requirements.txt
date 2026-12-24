@@ -1,0 +1,2 @@
+# Documentation toolchain for tools/generate_docs.py + mkdocs build.
+mkdocs-material>=9.7,<10

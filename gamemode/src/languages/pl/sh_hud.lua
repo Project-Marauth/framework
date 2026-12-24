@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("pl") ) then return end
+
+marauth.language:Register("pl", {
+    ["hud.category.interface"] = "Interfejs",
+    ["hud.option.effects"] = "Efekty shaderów HUD",
+    ["hud.option.video_mode"] = "Tryb wideo",
+    ["hud.shader.none.name"] = "Brak",
+    ["hud.shader.none.description"] = "Warstwa jest rysowana bezpośrednio na ekranie. Bez celu renderowania, bez blitu i bez kosztu.",
+    ["hud.shader.curve.name"] = "Zakrzywiony",
+    ["hud.shader.curve.description"] = "Powierzchnia zawija się ku widzowi: środek się cofa, a krawędzie pochylają się do wewnątrz.",
+    ["hud.shader.barrel.name"] = "Beczka",
+    ["hud.shader.barrel.description"] = "Powierzchnia wybrzusza się od widza jak ekran kineskopu, zaokrąglając rogi.",
+    ["hud.shader.cylinder.name"] = "Cylindryczny",
+    ["hud.shader.cylinder.description"] = "Wygięty tylko wokół osi pionowej, więc kolumny pozostają proste, a boki wysuwają się do przodu i ucinają.",
+    ["hud.shader.crt.name"] = "Kineskop",
+    ["hud.shader.crt.description"] = "Wypukła szklana tafla z liniami skanowania, błędem zbieżności po bokach i migotaniem sieci.",
+    ["hud.shader.hologram.name"] = "Hologram",
+    ["hud.shader.hologram.description"] = "Rzutowane światło: rozszczepienie chromatyczne, pasmo przesuwające się w dół obrazu i niestabilne migotanie.",
+    ["hud.shader.glass.name"] = "Oświetlone szkło",
+    ["hud.shader.glass.description"] = "Światło na płaskim szkle: miękka poświata, słabe linie skanowania i powolne przesunięcie. Nic nie porusza, więc elementy przypięte do świata mogą z niego korzystać.",
+    ["hud.shader.glitch.name"] = "Umierający ekran",
+    ["hud.shader.glitch.description"] = "Zakrzywiona powierzchnia przerywana seriami poziomego rozrywania obrazu i rozdzielenia barw.",
+    ["hud.shader.focus.name"] = "Miękka ostrość",
+    ["hud.shader.focus.description"] = "Zakrzywiony panel, którego środek pozostaje ostry, a obrzeża wypadają z ostrości.",
+})

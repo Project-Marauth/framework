@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("fr") ) then return end
+
+marauth.language:Register("fr", {
+    ["hud.category.interface"] = "Interface",
+    ["hud.option.effects"] = "Effets de shader du HUD",
+    ["hud.option.video_mode"] = "Mode vidéo",
+    ["hud.shader.none.name"] = "Aucun",
+    ["hud.shader.none.description"] = "La couche est dessinée directement à l'écran. Pas de render target, pas de blit, aucun coût.",
+    ["hud.shader.curve.name"] = "Courbé",
+    ["hud.shader.curve.description"] = "La surface s'enroule vers le spectateur : le centre recule et les bords se rapprochent.",
+    ["hud.shader.barrel.name"] = "Tonneau",
+    ["hud.shader.barrel.description"] = "La surface bombe en s'éloignant du spectateur, comme la face d'un tube cathodique, et arrondit les coins.",
+    ["hud.shader.cylinder.name"] = "Cylindrique",
+    ["hud.shader.cylinder.description"] = "Courbée autour d'un seul axe vertical : les colonnes restent droites tandis que les côtés avancent et sont rognés.",
+    ["hud.shader.crt.name"] = "Tube cathodique",
+    ["hud.shader.crt.description"] = "Une vitre bombée avec des lignes de balayage, une erreur de convergence sur les côtés et un scintillement du secteur.",
+    ["hud.shader.hologram.name"] = "Hologramme",
+    ["hud.shader.hologram.description"] = "Lumière projetée : franges chromatiques, bande qui balaie l'image vers le bas et scintillement instable.",
+    ["hud.shader.glass.name"] = "Verre éclairé",
+    ["hud.shader.glass.description"] = "Lumière sur verre plat : un léger halo, de fines lignes de balayage et un balayage lent. Ne déplace rien, donc les peintres ancrés au monde peuvent l'utiliser.",
+    ["hud.shader.glitch.name"] = "Écran défaillant",
+    ["hud.shader.glitch.description"] = "Une surface courbe interrompue par des salves de déchirures horizontales et de séparation des couleurs.",
+    ["hud.shader.focus.name"] = "Mise au point douce",
+    ["hud.shader.focus.description"] = "Un panneau courbe dont le centre reste net tandis que la périphérie perd sa netteté.",
+})

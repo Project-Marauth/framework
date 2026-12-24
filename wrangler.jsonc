@@ -1,0 +1,22 @@
+{
+  // Static-asset Worker serving the generated MkDocs wiki at wiki.project-marauth.com.
+  // The ./site directory is build output (gitignored) produced by:
+  //   python tools/generate_docs.py && python -m mkdocs build
+  "name": "project-marauth-wiki",
+  "compatibility_date": "2026-07-15",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./site",
+    // MkDocs uses use_directory_urls, so /foo resolves to /foo/index.html.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "wiki.project-marauth.com",
+      "custom_domain": true
+    }
+  ]
+}

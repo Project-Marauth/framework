@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("ru") ) then return end
+
+marauth.language:Register("ru", {
+    ["hud.category.interface"] = "Интерфейс",
+    ["hud.option.effects"] = "Шейдерные эффекты HUD",
+    ["hud.option.video_mode"] = "Режим видео",
+    ["hud.shader.none.name"] = "Нет",
+    ["hud.shader.none.description"] = "Слой выводится прямо на экран. Без целевого рендера, без переноса и без затрат.",
+    ["hud.shader.curve.name"] = "Изогнутый",
+    ["hud.shader.curve.description"] = "Поверхность огибает зрителя: середина уходит вглубь, края подаются вперёд.",
+    ["hud.shader.barrel.name"] = "Бочка",
+    ["hud.shader.barrel.description"] = "Поверхность выпуклая от зрителя, как экран кинескопа, со скруглёнными углами.",
+    ["hud.shader.cylinder.name"] = "Цилиндрический",
+    ["hud.shader.cylinder.description"] = "Изгиб только вокруг вертикальной оси: колонки остаются ровными, а края выступают вперёд и обрезаются.",
+    ["hud.shader.crt.name"] = "Электронно-лучевая трубка",
+    ["hud.shader.crt.description"] = "Выпуклое стекло со строками развёртки, ошибкой сведения по краям и мерцанием сети.",
+    ["hud.shader.hologram.name"] = "Голограмма",
+    ["hud.shader.hologram.description"] = "Проецируемый свет: хроматическая окантовка, полоса, движущаяся вниз по изображению, и неровное мерцание.",
+    ["hud.shader.glass.name"] = "Освещённое стекло",
+    ["hud.shader.glass.description"] = "Свет на плоском стекле: мягкое свечение, слабые строки и медленная развёртка. Ничего не двигает, поэтому его могут использовать элементы, привязанные к миру.",
+    ["hud.shader.glitch.name"] = "Отказывающий дисплей",
+    ["hud.shader.glitch.description"] = "Изогнутая поверхность, прерываемая всплесками горизонтальных разрывов и расслоения цвета.",
+    ["hud.shader.focus.name"] = "Мягкий фокус",
+    ["hud.shader.focus.description"] = "Изогнутая панель, у которой середина остаётся резкой, а края теряют фокус.",
+})

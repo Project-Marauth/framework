@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("it") ) then return end
+
+marauth.language:Register("it", {
+    ["entities.hands.privilege.punch.description"] = "Permette a un giocatore di colpire a mani alzate.",
+    ["entities.hands.privilege.punch.name"] = "Colpire con le mani",
+    ["entities.item.broken"] = "Rotto",
+    ["entities.item.condition"] = "Condizione: {1}%",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "Oggetto sconosciuto",
+    ["entities.lootable.container"] = "Contenitore",
+    ["entities.lootable.state.locked"] = "Chiuso",
+    ["entities.lootable.state.lootable"] = "Saccheggiabile",
+    ["entities.lootable.state.searched"] = "Perquisito",
+    ["entities.lootable.use.force_open"] = "Forza",
+    ["entities.lootable.use.search"] = "Perquisisci",
+    ["entities.marauth_base_bench.information"] = "Un banco da lavoro per creare oggetti, riparare armi e svolgere altre attività legate alla progressione e alla sopravvivenza in città.",
+    ["entities.marauth_base_bench.name"] = "Banco base",
+    ["entities.marauth_base_currency.information"] = "Fa da oggetto base per le valute.",
+    ["entities.marauth_base_currency.name"] = "Base valuta",
+    ["entities.marauth_base_item.name"] = "Oggetto",
+    ["entities.marauth_base_lootable.information"] = "Un contenitore saccheggiabile presente in tutta la città, con oggetti e risorse da recuperare.",
+    ["entities.marauth_base_lootable.name"] = "Contenitore base",
+    ["entities.marauth_hands.instructions"] = "Primario: raccogli, lancia, colpisci. Secondario: posa, bussa, spingi. Tieni premuto Ricarica per alzare i pugni.",
+    ["entities.marauth_hands.name"] = "Mani",
+    ["entities.marauth_hands.purpose"] = "Trasporta oggetti, bussa alle porte e colpisci a pugni alzati.",
+    ["entities.marauth_spawn_marker.name"] = "Indicatore di spawn Marauth",
+})

@@ -1,0 +1,21 @@
+--- Registers every network string the character service sends or receives.
+---@realm server
+
+util.AddNetworkString("marauth.character.absent")
+util.AddNetworkString("marauth.character.batch")
+util.AddNetworkString("marauth.character.create")
+util.AddNetworkString("marauth.character.created")
+util.AddNetworkString("marauth.character.delete")
+util.AddNetworkString("marauth.character.deleted")
+util.AddNetworkString("marauth.character.leave")
+util.AddNetworkString("marauth.character.limit")
+util.AddNetworkString("marauth.character.load")
+util.AddNetworkString("marauth.character.loaded")
+util.AddNetworkString("marauth.character.none")
+util.AddNetworkString("marauth.character.refused")
+util.AddNetworkString("marauth.character.request")
+util.AddNetworkString("marauth.character.restored")
+util.AddNetworkString("marauth.character.set")
+util.AddNetworkString("marauth.character.syncvar")
+util.AddNetworkString("marauth.character.syncvar.stored")
+util.AddNetworkString("marauth.character.unset")

@@ -1,0 +1,8 @@
+"marauth"
+{
+    "base" "base"
+    "title" "Marauth"
+    "author" "riggs9162 & bloodycop6385"
+    "category" "rp"
+    "menusystem" "0"
+}

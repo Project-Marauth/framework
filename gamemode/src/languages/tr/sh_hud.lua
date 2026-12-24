@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("tr") ) then return end
+
+marauth.language:Register("tr", {
+    ["hud.category.interface"] = "Arayüz",
+    ["hud.option.effects"] = "HUD gölgelendirici efektleri",
+    ["hud.option.video_mode"] = "Video modu",
+    ["hud.shader.none.name"] = "Yok",
+    ["hud.shader.none.description"] = "Katman doğrudan ekrana çizilir. Render hedefi yok, blit yok, maliyet yok.",
+    ["hud.shader.curve.name"] = "Eğimli",
+    ["hud.shader.curve.description"] = "Yüzey izleyiciye doğru kıvrılır: orta kısım geriye çekilir, kenarlar içeri eğilir.",
+    ["hud.shader.barrel.name"] = "Varil",
+    ["hud.shader.barrel.description"] = "Yüzey, bir resim tüpünün yüzü gibi izleyiciden uzağa doğru şişer ve köşeleri yuvarlar.",
+    ["hud.shader.cylinder.name"] = "Silindirik",
+    ["hud.shader.cylinder.description"] = "Yalnızca dikey bir eksen etrafında bükülür; böylece sütunlar düz kalırken yanlar öne doğru itilir ve kırpılır.",
+    ["hud.shader.crt.name"] = "Katot ışını",
+    ["hud.shader.crt.description"] = "Tarama çizgileri, kenarlarda yakınsama hatası ve şebeke titremesi olan şişkin bir cam yüzey.",
+    ["hud.shader.hologram.name"] = "Hologram",
+    ["hud.shader.hologram.description"] = "Yansıtılmış ışık: kromatik saçaklanma, görüntünün aşağı doğru kayan bir bandı ve düzensiz bir titreme.",
+    ["hud.shader.glass.name"] = "Aydınlatılmış cam",
+    ["hud.shader.glass.description"] = "Düz camda ışık: yumuşak bir parlama, silik tarama çizgileri ve yavaş bir süpürme. Hiçbir şeyi hareket ettirmez; bu yüzden dünyaya sabitlenmiş çizerler de kullanabilir.",
+    ["hud.shader.glitch.name"] = "Arızalı ekran",
+    ["hud.shader.glitch.description"] = "Yatay yırtılma patlamaları ve renk ayrışmasıyla kesintiye uğrayan eğimli bir yüzey.",
+    ["hud.shader.focus.name"] = "Yumuşak odak",
+    ["hud.shader.focus.description"] = "Ortası keskin kalırken çevresi odaktan çıkan eğimli bir panel.",
+})

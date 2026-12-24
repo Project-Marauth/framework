@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("de") ) then return end
+
+marauth.language:Register("de", {
+    ["entities.hands.privilege.punch.description"] = "Erlaubt einem Spieler, mit erhobenen Händen zuzuschlagen.",
+    ["entities.hands.privilege.punch.name"] = "Mit den Händen zuschlagen",
+    ["entities.item.broken"] = "Kaputt",
+    ["entities.item.condition"] = "Zustand: {1}%",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "Unbekannter Gegenstand",
+    ["entities.lootable.container"] = "Behälter",
+    ["entities.lootable.state.locked"] = "Verschlossen",
+    ["entities.lootable.state.lootable"] = "Durchsuchbar",
+    ["entities.lootable.state.searched"] = "Durchsucht",
+    ["entities.lootable.use.force_open"] = "Aufbrechen",
+    ["entities.lootable.use.search"] = "Durchsuchen",
+    ["entities.marauth_base_bench.information"] = "Eine Werkbank, an der du Gegenstände herstellen, Waffen reparieren und andere Dinge rund um Fortschritt und Überleben in der Stadt erledigen kannst.",
+    ["entities.marauth_base_bench.name"] = "Basis-Werkbank",
+    ["entities.marauth_base_currency.information"] = "Dient als Basisobjekt für Währungen.",
+    ["entities.marauth_base_currency.name"] = "Währungsbasis",
+    ["entities.marauth_base_item.name"] = "Gegenstand",
+    ["entities.marauth_base_lootable.information"] = "Ein durchsuchbarer Behälter, der überall in der Stadt zu finden ist und Gegenstände und Ressourcen zum Plündern enthält.",
+    ["entities.marauth_base_lootable.name"] = "Basis-Behälter",
+    ["entities.marauth_hands.instructions"] = "Primär: aufheben, werfen, schlagen. Sekundär: absetzen, klopfen, schubsen. Halte Nachladen gedrückt, um die Fäuste zu heben.",
+    ["entities.marauth_hands.name"] = "Hände",
+    ["entities.marauth_hands.purpose"] = "Dinge tragen, an Türen klopfen und mit erhobenen Fäusten zuschlagen.",
+    ["entities.marauth_spawn_marker.name"] = "Marauth-Spawnmarker",
+})

@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("zh-cn") ) then return end
+
+marauth.language:Register("zh-cn", {
+    ["entities.hands.privilege.punch.description"] = "允许玩家举起双手出拳。",
+    ["entities.hands.privilege.punch.name"] = "徒手出拳",
+    ["entities.item.broken"] = "已损坏",
+    ["entities.item.condition"] = "状态：{1}%",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "未知物品",
+    ["entities.lootable.container"] = "容器",
+    ["entities.lootable.state.locked"] = "已上锁",
+    ["entities.lootable.state.lootable"] = "可搜刮",
+    ["entities.lootable.state.searched"] = "已搜刮",
+    ["entities.lootable.use.force_open"] = "强行打开",
+    ["entities.lootable.use.search"] = "搜刮",
+    ["entities.marauth_base_bench.information"] = "一张工作台，可用于合成物品、修理武器，以及进行其他与城市中成长和生存相关的活动。",
+    ["entities.marauth_base_bench.name"] = "基础工作台",
+    ["entities.marauth_base_currency.information"] = "作为货币的基础物品。",
+    ["entities.marauth_base_currency.name"] = "货币基础",
+    ["entities.marauth_base_item.name"] = "物品",
+    ["entities.marauth_base_lootable.information"] = "遍布城市的可搜刮容器，内含可供拾取的物品和资源。",
+    ["entities.marauth_base_lootable.name"] = "基础容器",
+    ["entities.marauth_hands.instructions"] = "主键：拿起、投掷、出拳。副键：放下、敲门、推搡。按住装填键举起拳头。",
+    ["entities.marauth_hands.name"] = "双手",
+    ["entities.marauth_hands.purpose"] = "搬运物品、敲门，以及举起拳头出拳。",
+    ["entities.marauth_spawn_marker.name"] = "Marauth 出生点标记",
+})

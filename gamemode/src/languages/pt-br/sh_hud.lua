@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("pt-br") ) then return end
+
+marauth.language:Register("pt-br", {
+    ["hud.category.interface"] = "Interface",
+    ["hud.option.effects"] = "Efeitos de shader do HUD",
+    ["hud.option.video_mode"] = "Modo de vídeo",
+    ["hud.shader.none.name"] = "Nenhum",
+    ["hud.shader.none.description"] = "A camada é desenhada direto na tela. Sem render target, sem blit, sem custo.",
+    ["hud.shader.curve.name"] = "Curvo",
+    ["hud.shader.curve.description"] = "A superfície se curva em direção ao observador: o meio recua e as bordas se inclinam para dentro.",
+    ["hud.shader.barrel.name"] = "Barril",
+    ["hud.shader.barrel.description"] = "A superfície se curva para longe do observador, como a face de um tubo de imagem, arredondando os cantos.",
+    ["hud.shader.cylinder.name"] = "Cilíndrico",
+    ["hud.shader.cylinder.description"] = "Dobrado apenas em torno de um eixo vertical, para que as colunas continuem retas enquanto as laterais avançam e são cortadas.",
+    ["hud.shader.crt.name"] = "Tubo de raios catódicos",
+    ["hud.shader.crt.description"] = "Uma face de vidro abaulada, com linhas de varredura, erro de convergência nas laterais e uma cintilação da rede elétrica.",
+    ["hud.shader.hologram.name"] = "Holograma",
+    ["hud.shader.hologram.description"] = "Luz projetada: franjas cromáticas, uma faixa que varre a imagem de cima a baixo e uma cintilação instável.",
+    ["hud.shader.glass.name"] = "Vidro iluminado",
+    ["hud.shader.glass.description"] = "Luz sobre vidro plano: um brilho suave, linhas de varredura discretas e uma varredura lenta. Não move nada, então painéis fixados no mundo podem usá-lo.",
+    ["hud.shader.glitch.name"] = "Display com falhas",
+    ["hud.shader.glitch.description"] = "Uma superfície curva interrompida por rajadas de rasgos horizontais e separação de cores.",
+    ["hud.shader.focus.name"] = "Foco suave",
+    ["hud.shader.focus.description"] = "Um painel curvo cujo meio continua nítido enquanto a periferia sai de foco.",
+})

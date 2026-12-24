@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("de") ) then return end
+
+marauth.language:Register("de", {
+    ["hud.category.interface"] = "Oberfläche",
+    ["hud.option.effects"] = "HUD-Shader-Effekte",
+    ["hud.option.video_mode"] = "Videomodus",
+    ["hud.shader.none.name"] = "Keine",
+    ["hud.shader.none.description"] = "Die Ebene wird direkt auf den Bildschirm gezeichnet. Kein Render-Target, kein Blit, keine Kosten.",
+    ["hud.shader.curve.name"] = "Gewölbt",
+    ["hud.shader.curve.description"] = "Die Fläche biegt sich zum Betrachter: die Mitte weicht zurück und die Ränder neigen sich nach innen.",
+    ["hud.shader.barrel.name"] = "Tonnenförmig",
+    ["hud.shader.barrel.description"] = "Die Fläche wölbt sich vom Betrachter weg wie das Glas einer Bildröhre und rundet die Ecken ab.",
+    ["hud.shader.cylinder.name"] = "Zylindrisch",
+    ["hud.shader.cylinder.description"] = "Nur um eine vertikale Achse gebogen, sodass Säulen gerade bleiben, während die Seiten nach vorn drücken und abgeschnitten werden.",
+    ["hud.shader.crt.name"] = "Kathodenstrahl",
+    ["hud.shader.crt.description"] = "Eine gewölbte Glasfläche mit Scanlines, Konvergenzfehlern an den Seiten und einem Netzflimmern.",
+    ["hud.shader.hologram.name"] = "Hologramm",
+    ["hud.shader.hologram.description"] = "Projiziertes Licht: chromatische Säume, ein Band, das durch das Bild wandert, und ein unruhiges Flackern.",
+    ["hud.shader.glass.name"] = "Beleuchtetes Glas",
+    ["hud.shader.glass.description"] = "Licht auf flachem Glas: ein weicher Schimmer, schwache Scanlines und ein langsamer Lichtstreifen. Bewegt nichts, daher können an die Welt gebundene Zeichnungen sie nutzen.",
+    ["hud.shader.glitch.name"] = "Defekte Anzeige",
+    ["hud.shader.glitch.description"] = "Eine gewölbte Fläche, unterbrochen von Stößen aus horizontalem Zerreißen und Farbversatz.",
+    ["hud.shader.focus.name"] = "Weicher Fokus",
+    ["hud.shader.focus.description"] = "Eine gewölbte Tafel, deren Mitte scharf bleibt, während die Ränder unscharf werden.",
+})

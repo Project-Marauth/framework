@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("en") ) then return end
+
+marauth.language:Register("en", {
+    ["entities.hands.privilege.punch.description"] = "Allow a player to punch with raised hands.",
+    ["entities.hands.privilege.punch.name"] = "Punch with Hands",
+    ["entities.item.broken"] = "Broken",
+    ["entities.item.condition"] = "Condition: {1}%",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "Unknown Item",
+    ["entities.lootable.container"] = "Container",
+    ["entities.lootable.state.locked"] = "Locked",
+    ["entities.lootable.state.lootable"] = "Lootable",
+    ["entities.lootable.state.searched"] = "Searched",
+    ["entities.lootable.use.force_open"] = "Force Open",
+    ["entities.lootable.use.search"] = "Search",
+    ["entities.marauth_base_bench.information"] = "A bench which can be used to craft items, repair weapons, and perform various other activities related to player progression and survival in the city.",
+    ["entities.marauth_base_bench.name"] = "Base Bench",
+    ["entities.marauth_base_currency.information"] = "Acts as a base item for currencies.",
+    ["entities.marauth_base_currency.name"] = "Currency Base",
+    ["entities.marauth_base_item.name"] = "Item",
+    ["entities.marauth_base_lootable.information"] = "A lootable container that can be found throughout the city, containing various items and resources for players to scavenge.",
+    ["entities.marauth_base_lootable.name"] = "Base Lootable",
+    ["entities.marauth_hands.instructions"] = "Primary: pick up, throw, punch. Secondary: set down, knock, shove. Hold reload to raise your fists.",
+    ["entities.marauth_hands.name"] = "Hands",
+    ["entities.marauth_hands.purpose"] = "Carry things, knock on doors, and punch with your fists up.",
+    ["entities.marauth_spawn_marker.name"] = "Marauth Spawn Marker",
+})

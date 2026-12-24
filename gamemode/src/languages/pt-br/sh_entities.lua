@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("pt-br") ) then return end
+
+marauth.language:Register("pt-br", {
+    ["entities.hands.privilege.punch.description"] = "Permite que um jogador soque com as mãos erguidas.",
+    ["entities.hands.privilege.punch.name"] = "Socar com as mãos",
+    ["entities.item.broken"] = "Quebrado",
+    ["entities.item.condition"] = "Condição: {1}%",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "Item desconhecido",
+    ["entities.lootable.container"] = "Recipiente",
+    ["entities.lootable.state.locked"] = "Trancado",
+    ["entities.lootable.state.lootable"] = "Saqueável",
+    ["entities.lootable.state.searched"] = "Revistado",
+    ["entities.lootable.use.force_open"] = "Forçar",
+    ["entities.lootable.use.search"] = "Revistar",
+    ["entities.marauth_base_bench.information"] = "Uma bancada para fabricar itens, reparar armas e realizar outras atividades de progresso e sobrevivência na cidade.",
+    ["entities.marauth_base_bench.name"] = "Bancada base",
+    ["entities.marauth_base_currency.information"] = "Serve como item base para moedas.",
+    ["entities.marauth_base_currency.name"] = "Base de moeda",
+    ["entities.marauth_base_item.name"] = "Item",
+    ["entities.marauth_base_lootable.information"] = "Um recipiente saqueável encontrado por toda a cidade, com itens e recursos para coletar.",
+    ["entities.marauth_base_lootable.name"] = "Recipiente base",
+    ["entities.marauth_hands.instructions"] = "Primário: pegar, arremessar, socar. Secundário: largar, bater, empurrar. Segure recarregar para erguer os punhos.",
+    ["entities.marauth_hands.name"] = "Mãos",
+    ["entities.marauth_hands.purpose"] = "Carregue coisas, bata em portas e soque com os punhos erguidos.",
+    ["entities.marauth_spawn_marker.name"] = "Marcador de spawn Marauth",
+})

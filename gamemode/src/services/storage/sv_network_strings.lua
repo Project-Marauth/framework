@@ -1,0 +1,22 @@
+--- Registers every network string the storage service sends or receives.
+---@realm server
+
+util.AddNetworkString("marauth.storage.actionResult")
+util.AddNetworkString("marauth.storage.admin.list")
+util.AddNetworkString("marauth.storage.admin.mutate")
+util.AddNetworkString("marauth.storage.admin.open")
+util.AddNetworkString("marauth.storage.admin.toggle")
+util.AddNetworkString("marauth.storage.close")
+util.AddNetworkString("marauth.storage.closed")
+util.AddNetworkString("marauth.storage.move")
+util.AddNetworkString("marauth.storage.moveStack")
+util.AddNetworkString("marauth.storage.open")
+util.AddNetworkString("marauth.storage.opened")
+util.AddNetworkString("marauth.storage.requestMenu")
+util.AddNetworkString("marauth.storage.requestSync")
+util.AddNetworkString("marauth.storage.sort")
+util.AddNetworkString("marauth.storage.splitStack")
+util.AddNetworkString("marauth.storage.sync")
+util.AddNetworkString("marauth.storage.takeSlot")
+util.AddNetworkString("marauth.storage.transfer")
+util.AddNetworkString("marauth.storage.transferStack")

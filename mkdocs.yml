@@ -1,0 +1,584 @@
+site_name: "Project: Marauth | Documentation"
+site_description: "Marauth manuals and generated API reference."
+site_author: Riggs
+site_url: https://wiki.project-marauth.com/
+repo_url: https://github.com/Project-Marauth/framework
+repo_name: Project-Marauth/framework
+copyright: "&copy; 2026, Riggs"
+docs_dir: docs
+use_directory_urls: true
+theme:
+  name: material
+  language: en
+  logo: assets/images/marauth-logo.png
+  font: false
+  features:
+    - navigation.footer
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.sections
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - scheme: slate
+      primary: deep orange
+      accent: orange
+plugins:
+  - search
+extra_css:
+  - assets/stylesheets/extra.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - tables
+  - fenced_code
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+nav:
+  - "Home": index.md
+  - Manuals:
+      - "Overview": manuals/README.md
+      - "Getting Started": manuals/01-getting-started.md
+      - "Creating a Schema": manuals/02-creating-a-schema.md
+      - "Addons and File Loading": manuals/03-addons-and-file-loading.md
+      - "Networking and Persistence": manuals/04-networking-and-persistence.md
+      - "Players, Characters and Inventories": manuals/05-players-characters-and-inventories.md
+      - "UI and HUD": manuals/06-ui-and-hud.md
+      - "Code Style and Logging": manuals/07-code-style-and-logging.md
+      - "Framework Systems": manuals/08-framework-systems.md
+      - "Versioning and Releases": manuals/09-versioning-and-releases.md
+      - "Creating Content":
+          - "Overview": manuals/creating-content/README.md
+          - "Schema and Addons": manuals/creating-content/01-schema-and-addons.md
+          - "Factions and Classes": manuals/creating-content/02-factions-and-classes.md
+          - "Items": manuals/creating-content/03-items.md
+          - "Commands and Chat Classes": manuals/creating-content/04-commands-and-chat.md
+          - "Options and Config": manuals/creating-content/05-options-and-config.md
+          - "Storage, Lootables and Gathering": manuals/creating-content/06-storage-and-lootables.md
+          - "Crafting": manuals/creating-content/07-crafting.md
+          - "Progression, Needs, Whitelists and Quizzes": manuals/creating-content/08-progression-and-access.md
+          - "NPCs, Entity Menu Actions and Zones": manuals/creating-content/09-npcs-menus-and-zones.md
+          - "Privileges, Notifications, Logs and Credits": manuals/creating-content/10-staff-and-feedback.md
+          - "Balance Funnels": manuals/creating-content/11-funnels.md
+      - "Backporting":
+          - "Overview": manuals/backporting/README.md
+          - "From Clockwork": manuals/backporting/01-clockwork.md
+          - "From NutScript": manuals/backporting/02-nutscript.md
+          - "From Helix": manuals/backporting/03-helix.md
+          - "From Parallax": manuals/backporting/04-parallax.md
+          - "From impulse": manuals/backporting/05-impulse.md
+          - "From DarkRP": manuals/backporting/06-darkrp.md
+  - API:
+      - "Overview": libraries/index.md
+      - "marauth":
+          - "admin":
+              - "access": libraries/marauth/admin/access.md
+              - "esp": libraries/marauth/admin/esp.md
+              - "observer": libraries/marauth/admin/observer.md
+          - "auris":
+              - "discord": libraries/marauth/auris/discord.md
+              - "logger": libraries/marauth/auris/logger.md
+          - "crafting":
+              - "cooking": libraries/marauth/crafting/cooking.md
+              - "ecosystem": libraries/marauth/crafting/ecosystem.md
+              - "repair": libraries/marauth/crafting/repair.md
+          - "inventory":
+              - "dragGhost": libraries/marauth/inventory/dragGhost.md
+              - "dragHover": libraries/marauth/inventory/dragHover.md
+          - "item":
+              - "equip": libraries/marauth/item/equip.md
+              - "issued": libraries/marauth/item/issued.md
+              - "row": libraries/marauth/item/row.md
+              - "use": libraries/marauth/item/use.md
+              - "world": libraries/marauth/item/world.md
+          - "nearDeath":
+              - "revive": libraries/marauth/nearDeath/revive.md
+          - "npc":
+              - "dispenser": libraries/marauth/npc/dispenser.md
+          - "tutorial":
+              - "client": libraries/marauth/tutorial/client.md
+              - "ui": libraries/marauth/tutorial/ui.md
+          - "zone":
+              - "effects": libraries/marauth/zone/effects.md
+              - "ui": libraries/marauth/zone/ui.md
+          - "admin": libraries/marauth/admin.md
+          - "ammohud": libraries/marauth/ammohud.md
+          - "animation": libraries/marauth/animation.md
+          - "anticheat": libraries/marauth/anticheat.md
+          - "appearance": libraries/marauth/appearance.md
+          - "auris": libraries/marauth/auris.md
+          - "autowalk": libraries/marauth/autowalk.md
+          - "ban": libraries/marauth/ban.md
+          - "barber": libraries/marauth/barber.md
+          - "blacklist": libraries/marauth/blacklist.md
+          - "boot": libraries/marauth/boot.md
+          - "bot": libraries/marauth/bot.md
+          - "breakdown": libraries/marauth/breakdown.md
+          - "character": libraries/marauth/character.md
+          - "chat": libraries/marauth/chat.md
+          - "chatbox": libraries/marauth/chatbox.md
+          - "class": libraries/marauth/class.md
+          - "command": libraries/marauth/command.md
+          - "crafting": libraries/marauth/crafting.md
+          - "create": libraries/marauth/create.md
+          - "credits": libraries/marauth/credits.md
+          - "currency": libraries/marauth/currency.md
+          - "database": libraries/marauth/database.md
+          - "director": libraries/marauth/director.md
+          - "durability": libraries/marauth/durability.md
+          - "eyesight": libraries/marauth/eyesight.md
+          - "faction": libraries/marauth/faction.md
+          - "fade": libraries/marauth/fade.md
+          - "fonts": libraries/marauth/fonts.md
+          - "gathering": libraries/marauth/gathering.md
+          - "groups": libraries/marauth/groups.md
+          - "headbob": libraries/marauth/headbob.md
+          - "hud": libraries/marauth/hud.md
+          - "interaction": libraries/marauth/interaction.md
+          - "interactionHUD": libraries/marauth/interactionHUD.md
+          - "intro": libraries/marauth/intro.md
+          - "introText": libraries/marauth/introText.md
+          - "inventory": libraries/marauth/inventory.md
+          - "item": libraries/marauth/item.md
+          - "lootable": libraries/marauth/lootable.md
+          - "addon": libraries/marauth/addon.md
+          - "nameplate": libraries/marauth/nameplate.md
+          - "nearDeath": libraries/marauth/nearDeath.md
+          - "needs": libraries/marauth/needs.md
+          - "net": libraries/marauth/net.md
+          - "notifications": libraries/marauth/notifications.md
+          - "npc": libraries/marauth/npc.md
+          - "option": libraries/marauth/option.md
+          - "pac": libraries/marauth/pac.md
+          - "player": libraries/marauth/player.md
+          - "production": libraries/marauth/production.md
+          - "progression": libraries/marauth/progression.md
+          - "quiz": libraries/marauth/quiz.md
+          - "radio": libraries/marauth/radio.md
+          - "ragdoll": libraries/marauth/ragdoll.md
+          - "scenes": libraries/marauth/scenes.md
+          - "schema": libraries/marauth/schema.md
+          - "snap": libraries/marauth/snap.md
+          - "sound": libraries/marauth/sound.md
+          - "spawn": libraries/marauth/spawn.md
+          - "spawnmenu": libraries/marauth/spawnmenu.md
+          - "storage": libraries/marauth/storage.md
+          - "sync": libraries/marauth/sync.md
+          - "thirdperson": libraries/marauth/thirdperson.md
+          - "tool": libraries/marauth/tool.md
+          - "tooltip": libraries/marauth/tooltip.md
+          - "tutorial": libraries/marauth/tutorial.md
+          - "typography": libraries/marauth/typography.md
+          - "ui": libraries/marauth/ui.md
+          - "usergroup": libraries/marauth/usergroup.md
+          - "util": libraries/marauth/util.md
+          - "voice": libraries/marauth/voice.md
+          - "voicePanel": libraries/marauth/voicePanel.md
+          - "voices": libraries/marauth/voices.md
+          - "weaponselect": libraries/marauth/weaponselect.md
+          - "whitelist": libraries/marauth/whitelist.md
+          - "workshop": libraries/marauth/workshop.md
+          - "zone": libraries/marauth/zone.md
+      - "Addons":
+          - "Admin":
+              - "Access":
+                  - "Ui":
+                      - "cl_ui_access": api/addons/admin/access/ui/cl_ui_access.md
+                      - "cl_ui_dialogs": api/addons/admin/access/ui/cl_ui_dialogs.md
+                      - "cl_ui_row": api/addons/admin/access/ui/cl_ui_row.md
+                  - "cl_access": api/addons/admin/access/cl_access.md
+                  - "cl_steam": api/addons/admin/access/cl_steam.md
+                  - "sv_access": api/addons/admin/access/sv_access.md
+                  - "sv_gate": api/addons/admin/access/sv_gate.md
+                  - "sv_playtesters": api/addons/admin/access/sv_playtesters.md
+              - "Bans":
+                  - "Ui":
+                      - "cl_ui_bans": api/addons/admin/bans/ui/cl_ui_bans.md
+                      - "cl_ui_row": api/addons/admin/bans/ui/cl_ui_row.md
+                  - "cl_bans": api/addons/admin/bans/cl_bans.md
+              - "Esp":
+                  - "cl_esp": api/addons/admin/esp/cl_esp.md
+              - "Hooks":
+                  - "sh_hooks": api/addons/admin/hooks/sh_hooks.md
+              - "Interface":
+                  - "cl_ui_kit": api/addons/admin/interface/cl_ui_kit.md
+                  - "cl_ui_tab": api/addons/admin/interface/cl_ui_tab.md
+              - "Observer":
+                  - "cl_observer": api/addons/admin/observer/cl_observer.md
+                  - "sv_observer": api/addons/admin/observer/sv_observer.md
+                  - "sv_spectate": api/addons/admin/observer/sv_spectate.md
+              - "Usergroups":
+                  - "Ui":
+                      - "cl_ui_usergroups": api/addons/admin/usergroups/ui/cl_ui_usergroups.md
+          - "Ammo Hud":
+              - "Hooks":
+                  - "cl_hooks": api/addons/ammo_hud/hooks/cl_hooks.md
+          - "Anticheat":
+              - "Core":
+                  - "sv_anticheat": api/addons/anticheat/core/sv_anticheat.md
+                  - "sv_device": api/addons/anticheat/core/sv_device.md
+                  - "sv_fingerprint": api/addons/anticheat/core/sv_fingerprint.md
+                  - "sv_profile": api/addons/anticheat/core/sv_profile.md
+                  - "sv_vpn": api/addons/anticheat/core/sv_vpn.md
+              - "Hooks":
+                  - "sv_hooks": api/addons/anticheat/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_ui_anticheat": api/addons/anticheat/interface/cl_ui_anticheat.md
+                  - "cl_ui_row": api/addons/anticheat/interface/cl_ui_row.md
+              - "Networking":
+                  - "cl_net": api/addons/anticheat/networking/cl_net.md
+              - "cl_identity": api/addons/anticheat/cl_identity.md
+          - "Auris":
+              - "Hooks":
+                  - "sv_hooks": api/addons/auris/hooks/sv_hooks.md
+          - "Autowalk":
+              - "Hooks":
+                  - "cl_hooks": api/addons/autowalk/hooks/cl_hooks.md
+          - "Barber":
+              - "Hooks":
+                  - "sv_hooks": api/addons/barber/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_barber": api/addons/barber/interface/cl_barber.md
+              - "Items":
+                  - "sh_barber_kit": api/addons/barber/items/sh_barber_kit.md
+          - "Builder":
+              - "Hooks":
+                  - "cl_hooks": api/addons/builder/hooks/cl_hooks.md
+                  - "sv_hooks": api/addons/builder/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_creative_ui": api/addons/builder/interface/cl_creative_ui.md
+                  - "cl_grid": api/addons/builder/interface/cl_grid.md
+                  - "cl_properties": api/addons/builder/interface/cl_properties.md
+              - "Libraries":
+                  - "sh_builder": api/addons/builder/libraries/sh_builder.md
+                  - "sh_codec": api/addons/builder/libraries/sh_codec.md
+                  - "sh_spawn_registry": api/addons/builder/libraries/sh_spawn_registry.md
+                  - "sv_actions": api/addons/builder/libraries/sv_actions.md
+                  - "sv_migration": api/addons/builder/libraries/sv_migration.md
+                  - "sv_session": api/addons/builder/libraries/sv_session.md
+              - "Networking":
+                  - "cl_net": api/addons/builder/networking/cl_net.md
+                  - "sv_net": api/addons/builder/networking/sv_net.md
+              - "Section":
+                  - "Ui":
+                      - "cl_ui_builder": api/addons/builder/section/ui/cl_ui_builder.md
+          - "Crafting":
+              - "Entities":
+                  - "Entities":
+                      - "marauth_crafting_station": api/addons/crafting/entities/entities/marauth_crafting_station.md
+              - "Hooks":
+                  - "sv_hooks": api/addons/crafting/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_workspace": api/addons/crafting/interface/cl_workspace.md
+              - "Libraries":
+                  - "sv_attendance": api/addons/crafting/libraries/sv_attendance.md
+                  - "sv_blueprints": api/addons/crafting/libraries/sv_blueprints.md
+                  - "sv_queue": api/addons/crafting/libraries/sv_queue.md
+              - "Networking":
+                  - "sv_networking": api/addons/crafting/networking/sv_networking.md
+              - "boot": api/addons/crafting/boot.md
+          - "Crafting Ecosystem":
+              - "Entities":
+                  - "Entities":
+                      - "marauth_portable_cookware": api/addons/crafting_ecosystem/entities/entities/marauth_portable_cookware.md
+                      - "marauth_resource_node": api/addons/crafting_ecosystem/entities/entities/marauth_resource_node.md
+              - "Hooks":
+                  - "sh_hooks": api/addons/crafting_ecosystem/hooks/sh_hooks.md
+                  - "sv_hooks": api/addons/crafting_ecosystem/hooks/sv_hooks.md
+          - "Credits":
+              - "Interface":
+                  - "cl_ui_tab": api/addons/credits/interface/cl_ui_tab.md
+          - "Director":
+              - "Hooks":
+                  - "cl_hooks": api/addons/director/hooks/cl_hooks.md
+                  - "sv_hooks": api/addons/director/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_director_browser": api/addons/director/interface/cl_director_browser.md
+                  - "cl_director_editor": api/addons/director/interface/cl_director_editor.md
+                  - "cl_director_inspector": api/addons/director/interface/cl_director_inspector.md
+                  - "cl_director_timeline": api/addons/director/interface/cl_director_timeline.md
+              - "boot": api/addons/director/boot.md
+          - "Eyesight":
+              - "Hooks":
+                  - "sv_eyesight": api/addons/eyesight/hooks/sv_eyesight.md
+              - "Interface":
+                  - "cl_eyesight": api/addons/eyesight/interface/cl_eyesight.md
+          - "Groups":
+              - "Hooks":
+                  - "cl_hooks": api/addons/groups/hooks/cl_hooks.md
+                  - "sv_hooks": api/addons/groups/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_ui_create": api/addons/groups/interface/cl_ui_create.md
+                  - "cl_ui_invitations": api/addons/groups/interface/cl_ui_invitations.md
+                  - "cl_ui_manage": api/addons/groups/interface/cl_ui_manage.md
+                  - "cl_ui_permission": api/addons/groups/interface/cl_ui_permission.md
+                  - "cl_ui_tab": api/addons/groups/interface/cl_ui_tab.md
+              - "Libraries":
+                  - "cl_ui_kit": api/addons/groups/libraries/cl_ui_kit.md
+          - "Headbob":
+              - "Hooks":
+                  - "cl_hooks": api/addons/headbob/hooks/cl_hooks.md
+          - "Help":
+              - "Interface":
+                  - "cl_help": api/addons/help/interface/cl_help.md
+          - "Intro":
+              - "Interface":
+                  - "cl_intro": api/addons/intro/interface/cl_intro.md
+          - "Intro Text":
+              - "Hooks":
+                  - "cl_hooks": api/addons/intro_text/hooks/cl_hooks.md
+          - "Near Death":
+              - "Hooks":
+                  - "sv_hooks": api/addons/near_death/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_neardeath": api/addons/near_death/interface/cl_neardeath.md
+          - "Notifications":
+              - "Hooks":
+                  - "cl_hooks": api/addons/notifications/hooks/cl_hooks.md
+          - "Npcs":
+              - "Entities":
+                  - "Entities":
+                      - "Marauth Npc":
+                          - "cl_init": api/addons/npcs/entities/entities/marauth_npc/cl_init.md
+                          - "init": api/addons/npcs/entities/entities/marauth_npc/init.md
+                          - "shared": api/addons/npcs/entities/entities/marauth_npc/shared.md
+              - "Hooks":
+                  - "cl_hooks": api/addons/npcs/hooks/cl_hooks.md
+              - "Interface":
+                  - "cl_class_picker_action": api/addons/npcs/interface/cl_class_picker_action.md
+                  - "cl_class_picker_menu": api/addons/npcs/interface/cl_class_picker_menu.md
+                  - "cl_class_picker_requirement": api/addons/npcs/interface/cl_class_picker_requirement.md
+                  - "cl_class_picker_tile": api/addons/npcs/interface/cl_class_picker_tile.md
+                  - "cl_dialogue_menu": api/addons/npcs/interface/cl_dialogue_menu.md
+                  - "cl_vendor_menu": api/addons/npcs/interface/cl_vendor_menu.md
+              - "Libraries":
+                  - "sh_npc_class_picker": api/addons/npcs/libraries/sh_npc_class_picker.md
+          - "Radio":
+              - "Hooks":
+                  - "cl_hooks": api/addons/radio/hooks/cl_hooks.md
+                  - "sv_hooks": api/addons/radio/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_ui_row": api/addons/radio/interface/cl_ui_row.md
+              - "Items":
+                  - "sh_radio": api/addons/radio/items/sh_radio.md
+          - "Scenes":
+              - "Entities":
+                  - "Tools":
+                      - "sh_scene_capture": api/addons/scenes/entities/tools/sh_scene_capture.md
+                      - "sh_scene_inspect": api/addons/scenes/entities/tools/sh_scene_inspect.md
+                      - "sh_scene_path": api/addons/scenes/entities/tools/sh_scene_path.md
+              - "Hooks":
+                  - "cl_hooks": api/addons/scenes/hooks/cl_hooks.md
+                  - "sv_hooks": api/addons/scenes/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_debug": api/addons/scenes/interface/cl_debug.md
+          - "Spawnmenu":
+              - "Entities":
+                  - "Tools":
+                      - "axis": api/addons/spawnmenu/entities/tools/axis.md
+                      - "balloon": api/addons/spawnmenu/entities/tools/balloon.md
+                      - "ballsocket": api/addons/spawnmenu/entities/tools/ballsocket.md
+                      - "button": api/addons/spawnmenu/entities/tools/button.md
+                      - "duplicator": api/addons/spawnmenu/entities/tools/duplicator.md
+                      - "dynamite": api/addons/spawnmenu/entities/tools/dynamite.md
+                      - "editentity": api/addons/spawnmenu/entities/tools/editentity.md
+                      - "elastic": api/addons/spawnmenu/entities/tools/elastic.md
+                      - "emitter": api/addons/spawnmenu/entities/tools/emitter.md
+                      - "eyeposer": api/addons/spawnmenu/entities/tools/eyeposer.md
+                      - "faceposer": api/addons/spawnmenu/entities/tools/faceposer.md
+                      - "finger": api/addons/spawnmenu/entities/tools/finger.md
+                      - "hoverball": api/addons/spawnmenu/entities/tools/hoverball.md
+                      - "hydraulic": api/addons/spawnmenu/entities/tools/hydraulic.md
+                      - "inflator": api/addons/spawnmenu/entities/tools/inflator.md
+                      - "lamp": api/addons/spawnmenu/entities/tools/lamp.md
+                      - "leafblower": api/addons/spawnmenu/entities/tools/leafblower.md
+                      - "light": api/addons/spawnmenu/entities/tools/light.md
+                      - "material": api/addons/spawnmenu/entities/tools/material.md
+                      - "motor": api/addons/spawnmenu/entities/tools/motor.md
+                      - "muscle": api/addons/spawnmenu/entities/tools/muscle.md
+                      - "nocollide": api/addons/spawnmenu/entities/tools/nocollide.md
+                      - "paint": api/addons/spawnmenu/entities/tools/paint.md
+                      - "physprop": api/addons/spawnmenu/entities/tools/physprop.md
+                      - "pulley": api/addons/spawnmenu/entities/tools/pulley.md
+                      - "remover": api/addons/spawnmenu/entities/tools/remover.md
+                      - "rope": api/addons/spawnmenu/entities/tools/rope.md
+                      - "slider": api/addons/spawnmenu/entities/tools/slider.md
+                      - "thruster": api/addons/spawnmenu/entities/tools/thruster.md
+                      - "trails": api/addons/spawnmenu/entities/tools/trails.md
+                      - "weld": api/addons/spawnmenu/entities/tools/weld.md
+                      - "wheel": api/addons/spawnmenu/entities/tools/wheel.md
+                      - "winch": api/addons/spawnmenu/entities/tools/winch.md
+                  - "Weapons":
+                      - "Gmod Tool":
+                          - "cl_init": api/addons/spawnmenu/entities/weapons/gmod_tool/cl_init.md
+                          - "cl_viewscreen": api/addons/spawnmenu/entities/weapons/gmod_tool/cl_viewscreen.md
+                          - "shared": api/addons/spawnmenu/entities/weapons/gmod_tool/shared.md
+                      - "gmod_camera": api/addons/spawnmenu/entities/weapons/gmod_camera.md
+              - "Hooks":
+                  - "cl_hooks": api/addons/spawnmenu/hooks/cl_hooks.md
+                  - "sv_hooks": api/addons/spawnmenu/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_content_panels": api/addons/spawnmenu/interface/cl_content_panels.md
+                  - "cl_content_types": api/addons/spawnmenu/interface/cl_content_types.md
+                  - "cl_contextmenu": api/addons/spawnmenu/interface/cl_contextmenu.md
+                  - "cl_controlpanel": api/addons/spawnmenu/interface/cl_controlpanel.md
+                  - "cl_controls": api/addons/spawnmenu/interface/cl_controls.md
+                  - "cl_creationmenu": api/addons/spawnmenu/interface/cl_creationmenu.md
+                  - "cl_iconeditor": api/addons/spawnmenu/interface/cl_iconeditor.md
+                  - "cl_spawnmenu": api/addons/spawnmenu/interface/cl_spawnmenu.md
+                  - "cl_toolmenu": api/addons/spawnmenu/interface/cl_toolmenu.md
+                  - "cl_toolpanel": api/addons/spawnmenu/interface/cl_toolpanel.md
+                  - "cl_worldtips": api/addons/spawnmenu/interface/cl_worldtips.md
+              - "Libraries":
+                  - "sh_prop_tools": api/addons/spawnmenu/libraries/sh_prop_tools.md
+                  - "sh_rubat_extended_spawnmenu": api/addons/spawnmenu/libraries/sh_rubat_extended_spawnmenu.md
+              - "boot": api/addons/spawnmenu/boot.md
+          - "Thirdperson":
+              - "Hooks":
+                  - "cl_hooks": api/addons/thirdperson/hooks/cl_hooks.md
+          - "Tutorials":
+              - "Interface":
+                  - "cl_tutorial_hud": api/addons/tutorials/interface/cl_tutorial_hud.md
+                  - "cl_tutorial_tab": api/addons/tutorials/interface/cl_tutorial_tab.md
+                  - "cl_tutorial_tab_overviewcard": api/addons/tutorials/interface/cl_tutorial_tab_overviewcard.md
+                  - "cl_tutorial_tab_steprow": api/addons/tutorials/interface/cl_tutorial_tab_steprow.md
+          - "Voices":
+              - "Hooks":
+                  - "cl_hooks": api/addons/voices/hooks/cl_hooks.md
+                  - "sv_hooks": api/addons/voices/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_browser": api/addons/voices/interface/cl_browser.md
+                  - "cl_draft": api/addons/voices/interface/cl_draft.md
+          - "Weapon Select":
+              - "Hooks":
+                  - "cl_hooks": api/addons/weapon_select/hooks/cl_hooks.md
+          - "Zones":
+              - "Effects":
+                  - "sh_ambience": api/addons/zones/effects/sh_ambience.md
+                  - "sh_hook": api/addons/zones/effects/sh_hook.md
+                  - "sh_radiation": api/addons/zones/effects/sh_radiation.md
+                  - "sh_restricted": api/addons/zones/effects/sh_restricted.md
+                  - "sh_safezone": api/addons/zones/effects/sh_safezone.md
+                  - "sh_screen": api/addons/zones/effects/sh_screen.md
+              - "Hooks":
+                  - "cl_hooks": api/addons/zones/hooks/cl_hooks.md
+                  - "sv_hooks": api/addons/zones/hooks/sv_hooks.md
+              - "Interface":
+                  - "cl_editor_dialogs": api/addons/zones/interface/cl_editor_dialogs.md
+                  - "cl_editor_panel": api/addons/zones/interface/cl_editor_panel.md
+                  - "cl_editor_render": api/addons/zones/interface/cl_editor_render.md
+                  - "cl_label": api/addons/zones/interface/cl_label.md
+              - "Libraries":
+                  - "cl_editor": api/addons/zones/libraries/cl_editor.md
+                  - "cl_tracking": api/addons/zones/libraries/cl_tracking.md
+                  - "sv_tracking": api/addons/zones/libraries/sv_tracking.md
+              - "Networking":
+                  - "sv_zones": api/addons/zones/networking/sv_zones.md
+      - "Src":
+          - "Hooks":
+              - "cl_hooks": api/src/hooks/cl_hooks.md
+              - "sh_hooks": api/src/hooks/sh_hooks.md
+              - "sv_hooks": api/src/hooks/sv_hooks.md
+          - "Items":
+              - "Base":
+                  - "sh_base_ammo": api/src/items/base/sh_base_ammo.md
+                  - "sh_base_food": api/src/items/base/sh_base_food.md
+                  - "sh_base_medical": api/src/items/base/sh_base_medical.md
+          - "Services":
+              - "Ban":
+                  - "sv_ban": api/src/services/ban/sv_ban.md
+                  - "sv_gate": api/src/services/ban/sv_gate.md
+              - "Character":
+                  - "Creator":
+                      - "cl_entry": api/src/services/character/creator/cl_entry.md
+                      - "cl_footer": api/src/services/character/creator/cl_footer.md
+                      - "cl_form_step": api/src/services/character/creator/cl_form_step.md
+                      - "cl_grooming": api/src/services/character/creator/cl_grooming.md
+                      - "cl_rail": api/src/services/character/creator/cl_rail.md
+                      - "cl_root": api/src/services/character/creator/cl_root.md
+                      - "cl_step_appearance": api/src/services/character/creator/cl_step_appearance.md
+                      - "cl_step_grooming": api/src/services/character/creator/cl_step_grooming.md
+                      - "cl_step_identity": api/src/services/character/creator/cl_step_identity.md
+                      - "cl_step_outfit": api/src/services/character/creator/cl_step_outfit.md
+                      - "cl_step_review": api/src/services/character/creator/cl_step_review.md
+                  - "cl_ui": api/src/services/character/cl_ui.md
+                  - "cl_ui_button": api/src/services/character/cl_ui_button.md
+                  - "cl_ui_splash": api/src/services/character/cl_ui_splash.md
+              - "Crafting":
+                  - "sh_recipes": api/src/services/crafting/sh_recipes.md
+              - "Database":
+                  - "sv_transaction": api/src/services/database/sv_transaction.md
+              - "Debug":
+                  - "cl_ui": api/src/services/debug/cl_ui.md
+              - "Icon Cam":
+                  - "cl_ui": api/src/services/icon_cam/cl_ui.md
+              - "Inventory":
+                  - "cl_ui": api/src/services/inventory/cl_ui.md
+                  - "cl_ui_grid": api/src/services/inventory/cl_ui_grid.md
+                  - "cl_ui_tab": api/src/services/inventory/cl_ui_tab.md
+              - "Option":
+                  - "cl_ui_tab": api/src/services/option/cl_ui_tab.md
+              - "Progression":
+                  - "cl_hud": api/src/services/progression/cl_hud.md
+                  - "cl_ui_faction_detail": api/src/services/progression/cl_ui_faction_detail.md
+                  - "cl_ui_factions": api/src/services/progression/cl_ui_factions.md
+                  - "cl_ui_kit": api/src/services/progression/cl_ui_kit.md
+                  - "cl_ui_skill_detail": api/src/services/progression/cl_ui_skill_detail.md
+                  - "cl_ui_skills": api/src/services/progression/cl_ui_skills.md
+                  - "cl_ui_tab": api/src/services/progression/cl_ui_tab.md
+                  - "sh_faction_xp": api/src/services/progression/sh_faction_xp.md
+                  - "sh_points": api/src/services/progression/sh_points.md
+                  - "sh_skill": api/src/services/progression/sh_skill.md
+              - "Quiz":
+                  - "cl_ui": api/src/services/quiz/cl_ui.md
+              - "Scoreboard":
+                  - "cl_ui": api/src/services/scoreboard/cl_ui.md
+              - "Storage":
+                  - "cl_ui_admin": api/src/services/storage/cl_ui_admin.md
+              - "Usergroup":
+                  - "cl_usergroup": api/src/services/usergroup/cl_usergroup.md
+                  - "sh_cami": api/src/services/usergroup/sh_cami.md
+                  - "sv_usergroup": api/src/services/usergroup/sv_usergroup.md
+          - "Ui":
+              - "cl_button_action": api/src/ui/cl_button_action.md
+              - "cl_button_base": api/src/ui/cl_button_base.md
+              - "cl_button_general": api/src/ui/cl_button_general.md
+              - "cl_form_section": api/src/ui/cl_form_section.md
+              - "cl_model": api/src/ui/cl_model.md
+              - "cl_stack": api/src/ui/cl_stack.md
+              - "cl_text": api/src/ui/cl_text.md
+              - "cl_text_markup": api/src/ui/cl_text_markup.md
+              - "cl_tile": api/src/ui/cl_tile.md
+              - "cl_tile_row": api/src/ui/cl_tile_row.md
+  - Metatables:
+      - "Overview": meta/index.md
+      - "Player Meta": meta/player.md
+      - "Entity Meta": meta/entity.md
+      - "Character Meta": meta/character.md
+      - "Inventory Meta": meta/inventory.md
+      - "Item Meta": meta/item.md
+      - "Tool Meta": meta/tool.md
+      - "Recipe Meta": meta/recipe.md
+  - Hooks:
+      - "Overview": hooks/index.md
+      - "GM Definitions": hooks/gm.md
+      - "ADDON Definitions": hooks/addon.md
+      - "SCHEMA Definitions": hooks/schema.md
+      - "hook.Run Calls": hooks/run.md
+      - "hook.Add Registrations": hooks/add.md

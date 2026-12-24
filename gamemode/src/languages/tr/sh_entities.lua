@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("tr") ) then return end
+
+marauth.language:Register("tr", {
+    ["entities.hands.privilege.punch.description"] = "Bir oyuncunun elleri kalkıkken yumruk atmasına izin verir.",
+    ["entities.hands.privilege.punch.name"] = "Ellerle yumruk atma",
+    ["entities.item.broken"] = "Kırık",
+    ["entities.item.condition"] = "Durum: %{1}",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "Bilinmeyen eşya",
+    ["entities.lootable.container"] = "Kap",
+    ["entities.lootable.state.locked"] = "Kilitli",
+    ["entities.lootable.state.lootable"] = "Aranabilir",
+    ["entities.lootable.state.searched"] = "Arandı",
+    ["entities.lootable.use.force_open"] = "Zorla aç",
+    ["entities.lootable.use.search"] = "Ara",
+    ["entities.marauth_base_bench.information"] = "Eşya üretmek, silah onarmak ve şehirde ilerleme ile hayatta kalmaya dair diğer işleri yapmak için bir tezgâh.",
+    ["entities.marauth_base_bench.name"] = "Temel tezgâh",
+    ["entities.marauth_base_currency.information"] = "Para birimleri için temel nesne görevi görür.",
+    ["entities.marauth_base_currency.name"] = "Para birimi tabanı",
+    ["entities.marauth_base_item.name"] = "Eşya",
+    ["entities.marauth_base_lootable.information"] = "Şehrin her yerinde bulunan, toplanacak eşya ve kaynaklar içeren aranabilir bir kap.",
+    ["entities.marauth_base_lootable.name"] = "Temel kap",
+    ["entities.marauth_hands.instructions"] = "Birincil: al, fırlat, yumruk at. İkincil: bırak, kapı çal, it. Yumrukları kaldırmak için şarjörü basılı tutun.",
+    ["entities.marauth_hands.name"] = "Eller",
+    ["entities.marauth_hands.purpose"] = "Eşya taşıyın, kapı çalın ve yumruklar kalkıkken vurun.",
+    ["entities.marauth_spawn_marker.name"] = "Marauth doğma işareti",
+})

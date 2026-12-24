@@ -1,0 +1,34 @@
+name: Question
+description: Ask how to use the framework. Check the wiki first.
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [documentation wiki](https://wiki.project-marauth.com) and the existing issues before you ask. Questions about a private schema or server setup may be better answered in a ticket on the [community platform](https://project-marauth.com).
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What do you want to know?
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What you tried
+      description: What have you already done, and what happened?
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: Framework version
+      description: 'Shown in the console on boot, for example v0.4.07.'
+      placeholder: "v0.4.07"
+    validations:
+      required: false

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation wiki
+    url: https://wiki.project-marauth.com
+    about: Read the manuals and API reference before asking for help.
+  - name: Report a security vulnerability
+    url: https://project-marauth.com/tickets/new
+    about: Report exploits and vulnerabilities privately. Do not report them in a public issue.
+  - name: Community platform support
+    url: https://project-marauth.com
+    about: Support questions and other private matters go through a ticket on the community platform.

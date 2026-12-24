@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("uk") ) then return end
+
+marauth.language:Register("uk", {
+    ["hud.category.interface"] = "Інтерфейс",
+    ["hud.option.effects"] = "Шейдерні ефекти HUD",
+    ["hud.option.video_mode"] = "Режим відео",
+    ["hud.shader.none.name"] = "Немає",
+    ["hud.shader.none.description"] = "Шар малюється прямо на екран. Без цільового рендеру, без blit і без витрат.",
+    ["hud.shader.curve.name"] = "Вигнутий",
+    ["hud.shader.curve.description"] = "Поверхня загинається до глядача: середина відступає, а краї нахиляються назустріч.",
+    ["hud.shader.barrel.name"] = "Бочка",
+    ["hud.shader.barrel.description"] = "Поверхня випинається від глядача, як екран кінескопа, згладжуючи кути.",
+    ["hud.shader.cylinder.name"] = "Циліндричний",
+    ["hud.shader.cylinder.description"] = "Згинається лише навколо вертикальної осі, тож колони лишаються рівними, а боки висуваються вперед і обрізаються.",
+    ["hud.shader.crt.name"] = "Електронно-променевий",
+    ["hud.shader.crt.description"] = "Випукле скло з рядками сканування, похибкою зведення по боках і мерехтінням від мережі.",
+    ["hud.shader.hologram.name"] = "Голограма",
+    ["hud.shader.hologram.description"] = "Проєктоване світло: хроматичне обрамлення, смуга, що ковзає вниз зображенням, і нестабільне мерехтіння.",
+    ["hud.shader.glass.name"] = "Освітлене скло",
+    ["hud.shader.glass.description"] = "Світло на плоскому склі: м'яке сяйво, слабкі рядки сканування й повільне ковзання. Нічого не рухає, тож його можуть використовувати малярі, прив'язані до світу.",
+    ["hud.shader.glitch.name"] = "Збій дисплея",
+    ["hud.shader.glitch.description"] = "Вигнута поверхня, що переривається сплесками горизонтальних розривів і розщеплення кольорів.",
+    ["hud.shader.focus.name"] = "М'який фокус",
+    ["hud.shader.focus.description"] = "Вигнута панель, чия середина лишається різкою, а периферія розфокусовується.",
+})

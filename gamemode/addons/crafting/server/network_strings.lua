@@ -1,0 +1,23 @@
+--- Registers every network string the crafting addon sends or receives.
+---@realm server
+
+util.AddNetworkString("marauth.crafting.blueprints")
+util.AddNetworkString("marauth.crafting.cancel")
+util.AddNetworkString("marauth.crafting.claim")
+util.AddNetworkString("marauth.crafting.experiment")
+util.AddNetworkString("marauth.crafting.learnBlueprint")
+util.AddNetworkString("marauth.crafting.open")
+util.AddNetworkString("marauth.crafting.progress")
+util.AddNetworkString("marauth.crafting.requestStored")
+util.AddNetworkString("marauth.crafting.research")
+util.AddNetworkString("marauth.crafting.researchResult")
+util.AddNetworkString("marauth.crafting.result")
+util.AddNetworkString("marauth.crafting.reverseEngineer")
+util.AddNetworkString("marauth.crafting.snapshot")
+util.AddNetworkString("marauth.crafting.stored")
+util.AddNetworkString("marauth.crafting.submit")
+util.AddNetworkString("marauth.ecosystem.meal")
+util.AddNetworkString("marauth.ecosystem.prepare")
+util.AddNetworkString("marauth.ecosystem.repair")
+util.AddNetworkString("marauth.ecosystem.repairQuote")
+util.AddNetworkString("marauth.gathering.stock")

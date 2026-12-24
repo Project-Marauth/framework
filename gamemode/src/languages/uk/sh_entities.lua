@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("uk") ) then return end
+
+marauth.language:Register("uk", {
+    ["entities.hands.privilege.punch.description"] = "Дозволяє гравцеві бити з піднятими руками.",
+    ["entities.hands.privilege.punch.name"] = "Удар руками",
+    ["entities.item.broken"] = "Зламано",
+    ["entities.item.condition"] = "Стан: {1}%",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "Невідомий предмет",
+    ["entities.lootable.container"] = "Контейнер",
+    ["entities.lootable.state.locked"] = "Замкнено",
+    ["entities.lootable.state.lootable"] = "Можна обшукати",
+    ["entities.lootable.state.searched"] = "Обшукано",
+    ["entities.lootable.use.force_open"] = "Зламати",
+    ["entities.lootable.use.search"] = "Обшукати",
+    ["entities.marauth_base_bench.information"] = "Верстат для створення предметів, ремонту зброї та інших справ, пов'язаних із розвитком і виживанням у місті.",
+    ["entities.marauth_base_bench.name"] = "Базовий верстат",
+    ["entities.marauth_base_currency.information"] = "Базовий об'єкт для валют.",
+    ["entities.marauth_base_currency.name"] = "Основа валюти",
+    ["entities.marauth_base_item.name"] = "Предмет",
+    ["entities.marauth_base_lootable.information"] = "Контейнер, який можна обшукати. Трапляється по всьому місту й містить предмети та ресурси.",
+    ["entities.marauth_base_lootable.name"] = "Базовий контейнер",
+    ["entities.marauth_hands.instructions"] = "Основне: підняти, кинути, вдарити. Додаткове: покласти, постукати, штовхнути. Утримуйте перезаряджання, щоб підняти кулаки.",
+    ["entities.marauth_hands.name"] = "Руки",
+    ["entities.marauth_hands.purpose"] = "Носіть речі, стукайте у двері та бийте піднятими кулаками.",
+    ["entities.marauth_spawn_marker.name"] = "Маркер появи Marauth",
+})

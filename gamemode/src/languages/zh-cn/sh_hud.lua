@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("zh-cn") ) then return end
+
+marauth.language:Register("zh-cn", {
+    ["hud.category.interface"] = "界面",
+    ["hud.option.effects"] = "HUD 着色器效果",
+    ["hud.option.video_mode"] = "视频模式",
+    ["hud.shader.none.name"] = "无",
+    ["hud.shader.none.description"] = "图层直接绘制到屏幕上。没有渲染目标、没有 blit，也没有额外开销。",
+    ["hud.shader.curve.name"] = "弧形",
+    ["hud.shader.curve.description"] = "表面朝观众方向弯曲：中间向后退，边缘向内倾斜。",
+    ["hud.shader.barrel.name"] = "桶形",
+    ["hud.shader.barrel.description"] = "表面像显像管屏幕一样向外凸出，并使四角变圆。",
+    ["hud.shader.cylinder.name"] = "圆柱形",
+    ["hud.shader.cylinder.description"] = "仅绕竖直轴弯曲，因此竖直线条保持水平，两侧向前推出并被裁切。",
+    ["hud.shader.crt.name"] = "阴极射线管",
+    ["hud.shader.crt.description"] = "带扫描线的凸起玻璃屏幕，边缘有会聚误差，并伴有电源闪烁。",
+    ["hud.shader.hologram.name"] = "全息",
+    ["hud.shader.hologram.description"] = "投影光效：色散边缘、一道向下扫过画面的光带，以及不稳定的闪烁。",
+    ["hud.shader.glass.name"] = "受光玻璃",
+    ["hud.shader.glass.description"] = "平面玻璃上的光线：柔和的光晕、淡淡的扫描线和缓慢的扫光。不会使画面移动，因此世界锚定的绘制器也可以使用。",
+    ["hud.shader.glitch.name"] = "故障显示屏",
+    ["hud.shader.glitch.description"] = "弯曲的表面，不时爆发水平撕裂与色彩分离。",
+    ["hud.shader.focus.name"] = "柔焦",
+    ["hud.shader.focus.description"] = "弯曲的面板，中心保持清晰，边缘逐渐失焦。",
+})

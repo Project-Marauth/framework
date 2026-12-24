@@ -1,0 +1,175 @@
+name: Version
+
+# Pushes to master never release anything on their own. A programmer runs /changelog in the project's Discord,
+# and Combine Overwatch starts this workflow through workflow_dispatch to collect every commit since the last
+# release and turn them into one new A.B.cc version. tools/versioning/judge_version.py asks
+# the Copilot CLI to judge each commit and write the player changelog, and the largest verdict among the
+# commits decides the single bump. The job then commits the new version file, tags it vA.B.cc and publishes
+# a GitHub release whose notes open with the changelog. Publishing fires the repository's release webhook,
+# which the Project: Resilience platform turns into a changelog post on Discord. A run with nothing worth
+# a version releases nothing. Pushes made with the workflow's own token never trigger workflows.
+#
+# Run it by hand from the Actions tab to release at once, to force a bump, or with "preview" to see the next
+# changelog in the run summary without releasing anything.
+#
+# Copilot is reached with the COPILOT_GITHUB_TOKEN secret when it is set (a fine-grained personal token
+# with the "Copilot Requests" permission, billed to that person's Copilot plan). Without it the CLI uses
+# the workflow token through copilot-requests, which needs the organisation policy "Allow use of Copilot
+# CLI billed to the organization". If neither works, commits are judged from their subjects instead.
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Bump to apply instead of judging each commit (major from 0.x promotes to 1.0.00)"
+        type: choice
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+        default: auto
+      preview:
+        description: "Only show the next changelog in the run summary; release nothing"
+        type: boolean
+        default: false
+      since:
+        description: "With preview, start from this older tag instead of the last release (such as v0.60.00)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+  copilot-requests: write
+
+# Runs queue instead of cancelling, so every batch of commits is released exactly once and in order.
+concurrency:
+  group: version
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Collect commits and release a version
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install the Copilot CLI
+        run: npm install --global --no-fund --no-audit @github/copilot
+
+      - name: Judge, tag and push the release
+        id: release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_GITHUB_TOKEN }}
+          FORCED_BUMP: ${{ inputs.bump || 'auto' }}
+          PREVIEW: ${{ inputs.preview && 'true' || 'false' }}
+          SINCE: ${{ inputs.since || '' }}
+          JUDGE_MODEL: ${{ vars.VERSION_JUDGE_MODEL || 'auto' }}
+          VERSION_FILE: gamemode/src/boot/sh_version.lua
+        # A push from someone else can land while the judge runs. The release commit is never rebased
+        # over commits it did not judge: the whole pass starts again from the new master instead, and
+        # the verdict cache keeps the model from being asked twice about the same commit.
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -z "$COPILOT_GITHUB_TOKEN" ]; then
+              unset COPILOT_GITHUB_TOKEN
+          fi
+
+          workdir="$RUNNER_TEMP/copilot-workdir"
+          mkdir -p "$workdir"
+
+          cache="$RUNNER_TEMP/version-judgments.json"
+          notes="$RUNNER_TEMP/release-notes.md"
+          result="$RUNNER_TEMP/version-result.env"
+          judge=(
+              python3 tools/versioning/judge_version.py
+              --kind framework
+              --version-file "$VERSION_FILE"
+              --notes "$notes"
+              --result "$result"
+              --model "$JUDGE_MODEL"
+              --workdir "$workdir"
+              --forced-bump "$FORCED_BUMP"
+          )
+
+          if [ "$PREVIEW" = "true" ]; then
+              if [ -n "$SINCE" ]; then
+                  judge+=(--since "$SINCE")
+              fi
+
+              "${judge[@]}" --dry-run
+              if [ -s "$notes" ]; then
+                  cat "$notes"
+              fi
+
+              echo "released=false" >> "$GITHUB_OUTPUT"
+              exit 0
+          fi
+
+          pushed=false
+          for attempt in 1 2 3; do
+              git fetch --force --tags origin master
+              git reset --hard origin/master
+
+              "${judge[@]}" --cache "$cache"
+
+              source "$result"
+
+              if [ "$RELEASE" != "true" ]; then
+                  echo "Nothing to release."
+                  echo "released=false" >> "$GITHUB_OUTPUT"
+                  exit 0
+              fi
+
+              if [ "$SEED" != "true" ]; then
+                  git add "$VERSION_FILE"
+                  git commit -m "Release version $VERSION"
+              fi
+
+              git tag -a "$TAG" -m "Version $VERSION"
+
+              if git push --atomic origin HEAD:refs/heads/master "refs/tags/$TAG"; then
+                  pushed=true
+                  break
+              fi
+
+              git tag -d "$TAG"
+              echo "Master moved during attempt $attempt, judging again."
+          done
+
+          if [ "$pushed" != "true" ]; then
+              echo "::error::Could not push the release after three attempts."
+              exit 1
+          fi
+
+          {
+              echo "released=true"
+              echo "tag=$TAG"
+              echo "version=$VERSION"
+              echo "notes=$notes"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Publish the release
+        if: steps.release.outputs.released == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+          NOTES: ${{ steps.release.outputs.notes }}
+        run: gh release create "$TAG" --verify-tag --title "Version $VERSION" --notes-file "$NOTES"

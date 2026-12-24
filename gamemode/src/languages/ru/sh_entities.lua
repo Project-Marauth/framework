@@ -1,0 +1,27 @@
+if ( !marauth.language:Wants("ru") ) then return end
+
+marauth.language:Register("ru", {
+    ["entities.hands.privilege.punch.description"] = "Позволяет игроку бить с поднятыми руками.",
+    ["entities.hands.privilege.punch.name"] = "Удар руками",
+    ["entities.item.broken"] = "Сломано",
+    ["entities.item.condition"] = "Состояние: {1}%",
+    ["entities.item.stack"] = "{1} x{2}",
+    ["entities.item.unknown"] = "Неизвестный предмет",
+    ["entities.lootable.container"] = "Контейнер",
+    ["entities.lootable.state.locked"] = "Заперто",
+    ["entities.lootable.state.lootable"] = "Можно обыскать",
+    ["entities.lootable.state.searched"] = "Обыскано",
+    ["entities.lootable.use.force_open"] = "Взломать",
+    ["entities.lootable.use.search"] = "Обыскать",
+    ["entities.marauth_base_bench.information"] = "Верстак для создания предметов, ремонта оружия и других занятий, связанных с развитием и выживанием в городе.",
+    ["entities.marauth_base_bench.name"] = "Базовый верстак",
+    ["entities.marauth_base_currency.information"] = "Базовый объект для валют.",
+    ["entities.marauth_base_currency.name"] = "Основа валюты",
+    ["entities.marauth_base_item.name"] = "Предмет",
+    ["entities.marauth_base_lootable.information"] = "Контейнер, который можно обыскать. Встречается по всему городу и содержит предметы и ресурсы.",
+    ["entities.marauth_base_lootable.name"] = "Базовый контейнер",
+    ["entities.marauth_hands.instructions"] = "Основное: поднять, бросить, ударить. Дополнительное: положить, постучать, толкнуть. Удерживайте перезарядку, чтобы поднять кулаки.",
+    ["entities.marauth_hands.name"] = "Руки",
+    ["entities.marauth_hands.purpose"] = "Носите вещи, стучите в двери и бейте поднятыми кулаками.",
+    ["entities.marauth_spawn_marker.name"] = "Маркер появления Marauth",
+})

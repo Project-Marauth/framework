@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("it") ) then return end
+
+marauth.language:Register("it", {
+    ["hud.category.interface"] = "Interfaccia",
+    ["hud.option.effects"] = "Effetti shader dell'HUD",
+    ["hud.option.video_mode"] = "Modalità video",
+    ["hud.shader.none.name"] = "Nessuno",
+    ["hud.shader.none.description"] = "Il livello viene disegnato direttamente sullo schermo. Nessun render target, nessun blit, nessun costo.",
+    ["hud.shader.curve.name"] = "Curvo",
+    ["hud.shader.curve.description"] = "La superficie si avvolge verso chi guarda: il centro arretra e i bordi si inclinano verso l'interno.",
+    ["hud.shader.barrel.name"] = "A botte",
+    ["hud.shader.barrel.description"] = "La superficie si gonfia allontanandosi da chi guarda, come lo schermo di un tubo catodico, arrotondando gli angoli.",
+    ["hud.shader.cylinder.name"] = "Cilindrico",
+    ["hud.shader.cylinder.description"] = "Piegato solo attorno a un asse verticale, così le colonne restano dritte mentre i lati spingono in avanti e vengono tagliati.",
+    ["hud.shader.crt.name"] = "Raggi catodici",
+    ["hud.shader.crt.description"] = "Una superficie di vetro bombata con linee di scansione, errore di convergenza ai lati e sfarfallio della rete elettrica.",
+    ["hud.shader.hologram.name"] = "Ologramma",
+    ["hud.shader.hologram.description"] = "Luce proiettata: frange cromatiche, una fascia che scorre verso il basso sull'immagine e uno sfarfallio instabile.",
+    ["hud.shader.glass.name"] = "Vetro illuminato",
+    ["hud.shader.glass.description"] = "Luce su vetro piatto: un leggero alone, linee di scansione appena visibili e un passaggio lento. Non muove nulla, quindi possono usarlo anche i painter ancorati al mondo.",
+    ["hud.shader.glitch.name"] = "Schermo difettoso",
+    ["hud.shader.glitch.description"] = "Una superficie curva interrotta da raffiche di strappi orizzontali e separazione dei colori.",
+    ["hud.shader.focus.name"] = "Messa a fuoco morbida",
+    ["hud.shader.focus.description"] = "Un pannello curvo il cui centro resta nitido mentre la periferia esce dal fuoco.",
+})

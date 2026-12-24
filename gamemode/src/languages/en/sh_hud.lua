@@ -1,0 +1,25 @@
+if ( !marauth.language:Wants("en") ) then return end
+
+marauth.language:Register("en", {
+    ["hud.category.interface"] = "Interface",
+    ["hud.option.effects"] = "HUD Shader Effects",
+    ["hud.option.video_mode"] = "Video Mode",
+    ["hud.shader.none.name"] = "None",
+    ["hud.shader.none.description"] = "The layer is drawn straight to the screen. No render target, no blit, no cost.",
+    ["hud.shader.curve.name"] = "Curved",
+    ["hud.shader.curve.description"] = "The surface wraps toward the viewer: the middle recedes and the edges lean in.",
+    ["hud.shader.barrel.name"] = "Barrel",
+    ["hud.shader.barrel.description"] = "The surface bulges away from the viewer like the face of a picture tube, rounding off the corners.",
+    ["hud.shader.cylinder.name"] = "Cylindrical",
+    ["hud.shader.cylinder.description"] = "Bent around a vertical axis only, so columns stay level while the sides push forward and crop away.",
+    ["hud.shader.crt.name"] = "Cathode Ray",
+    ["hud.shader.crt.description"] = "A bulged glass face with scanlines, convergence error at the sides and a mains flicker.",
+    ["hud.shader.hologram.name"] = "Hologram",
+    ["hud.shader.hologram.description"] = "Projected light: chromatic fringing, a band sweeping down the image and an unsteady flicker.",
+    ["hud.shader.glass.name"] = "Lit Glass",
+    ["hud.shader.glass.description"] = "Light on flat glass: a soft bloom, faint scanlines and a slow sweep. Moves nothing, so world-anchored painters can use it.",
+    ["hud.shader.glitch.name"] = "Failing Display",
+    ["hud.shader.glitch.description"] = "A curved surface interrupted by bursts of horizontal tearing and colour separation.",
+    ["hud.shader.focus.name"] = "Soft Focus",
+    ["hud.shader.focus.description"] = "A curved panel whose middle stays sharp while its periphery falls out of focus.",
+})

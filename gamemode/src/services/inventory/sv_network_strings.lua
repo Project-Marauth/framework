@@ -1,0 +1,20 @@
+--- Registers every network string the inventory service sends or receives.
+---@realm server
+
+util.AddNetworkString("marauth.inventory.actionResult")
+util.AddNetworkString("marauth.inventory.drop")
+util.AddNetworkString("marauth.inventory.dropEquipped")
+util.AddNetworkString("marauth.inventory.dropWorn")
+util.AddNetworkString("marauth.inventory.equip")
+util.AddNetworkString("marauth.inventory.integrityFailed")
+util.AddNetworkString("marauth.inventory.move")
+util.AddNetworkString("marauth.inventory.moveStack")
+util.AddNetworkString("marauth.inventory.performAction")
+util.AddNetworkString("marauth.inventory.requestSync")
+util.AddNetworkString("marauth.inventory.splitStack")
+util.AddNetworkString("marauth.inventory.swapMisc")
+util.AddNetworkString("marauth.inventory.sync")
+util.AddNetworkString("marauth.inventory.unequip")
+util.AddNetworkString("marauth.inventory.unwear")
+util.AddNetworkString("marauth.inventory.use")
+util.AddNetworkString("marauth.inventory.wear")
