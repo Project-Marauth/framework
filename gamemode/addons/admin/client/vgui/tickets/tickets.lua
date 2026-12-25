@@ -48,6 +48,13 @@ function PANEL:Init()
         tickets:OpenOnWebsite()
     end, { tip = marauth.language:Get("admin.panel.tickets.action.website"), tipBody = marauth.language:Get("admin.panel.tickets.action.website.body") })
 
+    local client = IsValid(marauth.client) and marauth.client or LocalPlayer()
+    if ( IsValid(client) and client:HasPrivilege(MARAUTH_PRIV_TICKETS_BOARD) ) then
+        self.boardAction = self:AddAction(marauth.language:Get("admin.panel.tickets.action.board.hide"), function()
+            tickets:RequestBoardHidden(!tickets.bBoardHidden)
+        end)
+    end
+
     kit.Tip(self.status, marauth.language:Get("admin.panel.tickets.queue.title"), marauth.language:Get("admin.panel.tickets.queue.body"))
 
     self:SetupSearch(marauth.language:Get("admin.panel.tickets.search.placeholder"), marauth.language:Get("admin.panel.tickets.search.body"))
@@ -56,6 +63,7 @@ function PANEL:Init()
     self:ListenFor("OnTicketsChanged")
     self:ListenFor("OnTicketThreadChanged")
     self:ListenFor("OnTicketDeskStateChanged")
+    self:ListenFor("OnTicketBoardStateChanged")
 
     if ( tickets.bAvailable ) then
         tickets:RequestDesk()
@@ -228,15 +236,30 @@ function PANEL:GetEmptyText()
     return marauth.language:Get("admin.panel.empty.nothing"), marauth.language:Get(EMPTIES[self.filter] or EMPTIES.active)
 end
 
---- Rewrites the queue's state line and readout.
+--- Words the board action for what pressing it would do now.
+---@realm client
+function PANEL:RefreshBoardAction()
+    if ( !IsValid(self.boardAction) ) then return end
+
+    local key = tickets.bBoardHidden and "admin.panel.tickets.action.board.show" or "admin.panel.tickets.action.board.hide"
+    local body = tickets.bBoardHidden and "admin.panel.tickets.action.board.show.body" or "admin.panel.tickets.action.board.hide.body"
+
+    self.boardAction:SetAction(marauth.language:Get(key))
+    kit.Tip(self.boardAction, marauth.language:Get(key), marauth.language:Get(body))
+    self.actions:InvalidateLayout()
+end
+
+--- Rewrites the queue's state line and readout, and the actions beside it.
 ---@realm client
 function PANEL:RefreshStatus()
     local desk = tickets.desk
 
+    self:RefreshBoardAction()
+
     if ( IsValid(self.websiteAction) ) then
         local bWebsite = tickets:HasWebsite()
         self.websiteAction:SetVisible(bWebsite)
-        self.actions:SetVisible(bWebsite)
+        self.actions:SetVisible(bWebsite or IsValid(self.boardAction))
     end
 
     if ( desk.denied ) then

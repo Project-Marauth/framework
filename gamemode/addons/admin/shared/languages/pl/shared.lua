@@ -877,6 +877,8 @@ marauth.language:Register("pl", {
     ["admin.shared.privilege.physgun.walls.name"] = "Physgun: przez ściany",
     ["admin.shared.privilege.records.description"] = "Czytaj profil i akta każdego oraz widź linie moderacji w kanale personelu.",
     ["admin.shared.privilege.records.name"] = "Sekcja Akta",
+    ["admin.shared.privilege.tickets.board.description"] = "Ukryj tablicę zgłoszeń na HUD-zie przed resztą personelu lub pokaż ją ponownie. Osoby z tym uprawnieniem widzą ją także wtedy, gdy jest ukryta.",
+    ["admin.shared.privilege.tickets.board.name"] = "Ukrywanie HUD-u zgłoszeń przed personelem",
     ["admin.shared.privilege.tickets.open.description"] = "Otwieraj zgłoszenia wsparcia z F1 Pomoc i odpowiadaj na własne. Odmowa pozwala graczowi nadal czytać zgłoszenia, które już ma.",
     ["admin.shared.privilege.tickets.open.name"] = "Otwieranie zgłoszeń wsparcia",
     ["admin.shared.property.apply"] = "Zastosuj",

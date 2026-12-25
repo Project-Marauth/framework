@@ -865,6 +865,8 @@ marauth.language:Register("it", {
     ["admin.shared.privilege.physgun.walls.name"] = "Physgun attraverso i muri",
     ["admin.shared.privilege.records.description"] = "Leggi il profilo e il registro di chiunque, e vedi le righe di moderazione nel flusso dello staff.",
     ["admin.shared.privilege.records.name"] = "Sezione Registri",
+    ["admin.shared.privilege.tickets.board.description"] = "Nascondi il riquadro dei ticket nell'HUD a tutto il resto dello staff, o mostralo di nuovo. Chi ha questo privilegio continua a vederlo mentre è nascosto.",
+    ["admin.shared.privilege.tickets.board.name"] = "Nascondi l'HUD dei ticket allo staff",
     ["admin.shared.privilege.tickets.open.description"] = "Apri ticket di supporto dall'Aiuto F1 e rispondi ai tuoi. Negarlo lascia comunque al giocatore la possibilità di leggere i ticket che ha già.",
     ["admin.shared.privilege.tickets.open.name"] = "Apri ticket di supporto",
     ["admin.shared.property.apply"] = "Applica",

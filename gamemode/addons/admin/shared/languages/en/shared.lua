@@ -865,6 +865,8 @@ marauth.language:Register("en", {
     ["admin.shared.privilege.physgun.walls.name"] = "Physgun Through Walls",
     ["admin.shared.privilege.records.description"] = "Read anyone's profile and record, and see the moderation lines in the staff feed.",
     ["admin.shared.privilege.records.name"] = "Records Section",
+    ["admin.shared.privilege.tickets.board.description"] = "Hide the ticket board on the HUD from all other staff, or show it again. Holders keep seeing it while it is hidden.",
+    ["admin.shared.privilege.tickets.board.name"] = "Hide Ticket HUD From Staff",
     ["admin.shared.privilege.tickets.open.description"] = "Open support tickets from F1 Help and reply to your own. Denying it leaves a player able to read the tickets they already have.",
     ["admin.shared.privilege.tickets.open.name"] = "Open Support Tickets",
     ["admin.shared.property.apply"] = "Apply",

@@ -254,6 +254,8 @@ marauth.language:Register("en", {
     ["admin.server.tickets.account"] = "Support tickets need a Steam account.",
     ["admin.server.tickets.assign.badtarget"] = "That is not someone who can hold a ticket.",
     ["admin.server.tickets.assign.refused"] = "That ticket cannot be assigned right now.",
+    ["admin.server.tickets.board.hidden"] = "The ticket HUD is now hidden from staff.",
+    ["admin.server.tickets.board.shown"] = "Staff can see the ticket HUD again.",
     ["admin.server.tickets.busy"] = "Still working on your last few requests. Give it a moment.",
     ["admin.server.tickets.change.unreadable"] = "That change could not be read.",
     ["admin.server.tickets.close.refused"] = "That ticket cannot be closed right now.",

@@ -50,6 +50,16 @@ net.Receive("marauth.tickets.desk", function(len, client)
     end)
 end)
 
+net.Receive("marauth.tickets.board", function(len, client)
+    local bHidden = net.ReadBool()
+
+    if ( !isPerson(client) or !tickets:CanWorkDesk(client) ) then return end
+    if ( !client:HasPrivilege(MARAUTH_PRIV_TICKETS_BOARD) ) then return end
+
+    tickets:SetBoardHidden(bHidden, client)
+    client:Notify(tickets.bBoardHidden and "@admin.server.tickets.board.hidden" or "@admin.server.tickets.board.shown")
+end)
+
 net.Receive("marauth.tickets.open", function(len, client)
     local ticketID = net.ReadString()
     local view = net.ReadString()

@@ -276,6 +276,8 @@ marauth.language:Register("pl", {
     ["admin.server.tickets.account"] = "Zgłoszenia wsparcia wymagają konta Steam.",
     ["admin.server.tickets.assign.badtarget"] = "Ta osoba nie może prowadzić zgłoszeń.",
     ["admin.server.tickets.assign.refused"] = "Tego zgłoszenia nie można teraz przypisać.",
+    ["admin.server.tickets.board.hidden"] = "HUD zgłoszeń jest teraz ukryty przed personelem.",
+    ["admin.server.tickets.board.shown"] = "Personel znów widzi HUD zgłoszeń.",
     ["admin.server.tickets.busy"] = "Nadal przetwarzamy twoje ostatnie prośby. Daj chwilę.",
     ["admin.server.tickets.change.unreadable"] = "Nie udało się odczytać tej zmiany.",
     ["admin.server.tickets.close.refused"] = "Tego zgłoszenia nie można teraz zamknąć.",

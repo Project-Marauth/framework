@@ -254,6 +254,8 @@ marauth.language:Register("tr", {
     ["admin.server.tickets.account"] = "Destek talepleri bir Steam hesabı gerektirir.",
     ["admin.server.tickets.assign.badtarget"] = "Bu, talep üstlenebilecek biri değil.",
     ["admin.server.tickets.assign.refused"] = "Bu talep şu an atanamaz.",
+    ["admin.server.tickets.board.hidden"] = "Talep HUD'u artık yetkililerden gizleniyor.",
+    ["admin.server.tickets.board.shown"] = "Yetkililer talep HUD'unu yeniden görebiliyor.",
     ["admin.server.tickets.busy"] = "Son birkaç isteğiniz hâlâ işleniyor. Bir an bekleyin.",
     ["admin.server.tickets.change.unreadable"] = "Bu değişiklik okunamadı.",
     ["admin.server.tickets.close.refused"] = "Bu talep şu an kapatılamaz.",

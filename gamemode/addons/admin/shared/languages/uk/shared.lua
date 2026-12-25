@@ -877,6 +877,8 @@ marauth.language:Register("uk", {
     ["admin.shared.privilege.physgun.walls.name"] = "Фізган крізь стіни",
     ["admin.shared.privilege.records.description"] = "Читати профіль і записи будь-кого та бачити рядки модерації в стрічці персоналу.",
     ["admin.shared.privilege.records.name"] = "Розділ записів",
+    ["admin.shared.privilege.tickets.board.description"] = "Приховувати список звернень на HUD від решти персоналу або показувати його знову. Власники цього привілею бачать список, навіть коли його приховано.",
+    ["admin.shared.privilege.tickets.board.name"] = "Приховувати HUD звернень від персоналу",
     ["admin.shared.privilege.tickets.open.description"] = "Відкривати звернення до підтримки з розділу «Довідка» F1 і відповідати на свої. Якщо відмовити, гравець зможе читати звернення, які вже має.",
     ["admin.shared.privilege.tickets.open.name"] = "Відкривати звернення до підтримки",
     ["admin.shared.property.apply"] = "Застосувати",

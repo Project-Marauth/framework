@@ -254,6 +254,8 @@ marauth.language:Register("de", {
     ["admin.server.tickets.account"] = "Support-Tickets benötigen ein Steam-Konto.",
     ["admin.server.tickets.assign.badtarget"] = "Das ist niemand, der ein Ticket übernehmen kann.",
     ["admin.server.tickets.assign.refused"] = "Dieses Ticket kann gerade nicht zugewiesen werden.",
+    ["admin.server.tickets.board.hidden"] = "Das Ticket-HUD ist jetzt für das Team ausgeblendet.",
+    ["admin.server.tickets.board.shown"] = "Das Team kann das Ticket-HUD wieder sehen.",
     ["admin.server.tickets.busy"] = "Deine letzten Anfragen werden noch bearbeitet. Bitte einen Moment warten.",
     ["admin.server.tickets.change.unreadable"] = "Diese Änderung konnte nicht gelesen werden.",
     ["admin.server.tickets.close.refused"] = "Dieses Ticket kann gerade nicht geschlossen werden.",

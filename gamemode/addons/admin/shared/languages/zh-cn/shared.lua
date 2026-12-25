@@ -865,6 +865,8 @@ marauth.language:Register("zh-cn", {
     ["admin.shared.privilege.physgun.walls.name"] = "物理枪穿墙",
     ["admin.shared.privilege.records.description"] = "查看任何人的个人资料与记录，并在工作人员信息流中看到处罚记录。",
     ["admin.shared.privilege.records.name"] = "记录板块",
+    ["admin.shared.privilege.tickets.board.description"] = "对其他所有工作人员隐藏 HUD 上的工单面板，或重新显示。拥有此权限的人在隐藏期间仍可看到。",
+    ["admin.shared.privilege.tickets.board.name"] = "对工作人员隐藏工单 HUD",
     ["admin.shared.privilege.tickets.open.description"] = "从 F1 帮助中开启支持工单并回复自己的工单。拒绝此权限时，玩家仍可查看已有的工单。",
     ["admin.shared.privilege.tickets.open.name"] = "开启支持工单",
     ["admin.shared.property.apply"] = "应用",

@@ -865,6 +865,8 @@ marauth.language:Register("es-es", {
     ["admin.shared.privilege.physgun.walls.name"] = "Physgun a través de muros",
     ["admin.shared.privilege.records.description"] = "Lee el perfil y el registro de cualquiera, y ve las líneas de moderación en el feed del staff.",
     ["admin.shared.privilege.records.name"] = "Sección de Registros",
+    ["admin.shared.privilege.tickets.board.description"] = "Oculta el panel de tickets del HUD al resto del staff, o vuelve a mostrarlo. Quien tiene este privilegio lo sigue viendo mientras está oculto.",
+    ["admin.shared.privilege.tickets.board.name"] = "Ocultar el HUD de tickets al staff",
     ["admin.shared.privilege.tickets.open.description"] = "Abre tickets de soporte desde la Ayuda de F1 y responde a los tuyos. Denegarlo deja al jugador leer los tickets que ya tiene.",
     ["admin.shared.privilege.tickets.open.name"] = "Abrir tickets de soporte",
     ["admin.shared.property.apply"] = "Aplicar",

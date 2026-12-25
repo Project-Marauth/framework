@@ -877,6 +877,8 @@ marauth.language:Register("ru", {
     ["admin.shared.privilege.physgun.walls.name"] = "Физическая пушка сквозь стены",
     ["admin.shared.privilege.records.description"] = "Читать профиль и запись любого игрока и видеть строки модерации в ленте персонала.",
     ["admin.shared.privilege.records.name"] = "Раздел «Записи»",
+    ["admin.shared.privilege.tickets.board.description"] = "Скрывать список обращений на HUD от остального персонала или показывать его снова. Обладатели этого права видят список, даже когда он скрыт.",
+    ["admin.shared.privilege.tickets.board.name"] = "Скрывать HUD обращений от персонала",
     ["admin.shared.privilege.tickets.open.description"] = "Открывать обращения в поддержку из F1, Помощь, и отвечать в своих. Если запретить, игрок сможет читать уже имеющиеся обращения.",
     ["admin.shared.privilege.tickets.open.name"] = "Открывать обращения в поддержку",
     ["admin.shared.property.apply"] = "Применить",

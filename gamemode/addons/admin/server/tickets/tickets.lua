@@ -88,6 +88,48 @@ function tickets:CheckAvailability()
     hook.Run("OnTicketDeskAvailabilityChanged", bAvailable)
 end
 
+local STATE_PATH = marauth.util:BuildDataPath("admin_tickets", { scope = "project" })
+
+--- Reads whether the ticket board is hidden from staff, shown until a superadmin has hidden it.
+---@realm server
+function tickets:LoadBoardState()
+    local state = marauth.util:ReadJSON(STATE_PATH)
+
+    self.bBoardHidden = istable(state) and state.bBoardHidden == true
+end
+
+--- Tells one player, or everyone, whether the ticket board is hidden from staff.
+---@realm server
+---@param client? Player Everyone when omitted.
+function tickets:SendBoardState(client)
+    net.Start("marauth.tickets.board")
+        net.WriteBool(self.bBoardHidden == true)
+
+    if ( client != nil ) then
+        net.Send(client)
+        return
+    end
+
+    net.Broadcast()
+end
+
+--- Hides the ticket board from every member of staff without `MARAUTH_PRIV_TICKETS_BOARD`, or shows it again. The choice survives a restart, and `OnServerSettingChanged("tickets.board.hidden", value, previous, staff)` fires when it moved. Only the board on the HUD is affected; the queue under F1 stays open to staff.
+---@realm server
+---@param bHidden boolean
+---@param staff? Player Staff member responsible, or nil for the console.
+function tickets:SetBoardHidden(bHidden, staff)
+    local bPrevious = self.bBoardHidden == true
+
+    bHidden = bHidden == true
+    if ( bHidden == bPrevious ) then return end
+
+    self.bBoardHidden = bHidden
+    marauth.util:WriteJSON(STATE_PATH, { bBoardHidden = bHidden })
+    self:SendBoardState()
+
+    hook.Run("OnServerSettingChanged", "tickets.board.hidden", bHidden, bPrevious, staff)
+end
+
 --- Whether a player may work the queue in game. The website role behind their account still decides what they may change, which `GetDeskAccess` answers once the platform has said.
 ---@realm server
 ---@param client Player
@@ -574,6 +616,8 @@ function tickets:OnPlayerReady(client)
         net.WriteBool(self.bAvailable == true)
     net.Send(client)
 
+    self:SendBoardState(client)
+
     local steamID64 = client:SteamID64()
     if ( self.greeted[steamID64] ) then return end
 
@@ -629,6 +673,8 @@ function tickets:OnPlayerDutyChanged(client, bOnDuty)
 
     self:SendDesk(client)
 end
+
+tickets:LoadBoardState()
 
 hook.Add("PlayerReady", "marauth.admin.tickets.ready", function(client)
     tickets:OnPlayerReady(client)

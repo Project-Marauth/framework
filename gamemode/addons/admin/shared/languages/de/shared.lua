@@ -865,6 +865,8 @@ marauth.language:Register("de", {
     ["admin.shared.privilege.physgun.walls.name"] = "Physgun durch Wände",
     ["admin.shared.privilege.records.description"] = "Lies das Profil und die Akte jedes Spielers und sieh die Moderationszeilen im Team-Feed.",
     ["admin.shared.privilege.records.name"] = "Akten-Bereich",
+    ["admin.shared.privilege.tickets.board.description"] = "Blende die Ticketübersicht auf dem HUD für alle anderen Teammitglieder aus oder wieder ein. Wer diese Berechtigung hat, sieht sie auch dann, wenn sie ausgeblendet ist.",
+    ["admin.shared.privilege.tickets.board.name"] = "Ticket-HUD für Team ausblenden",
     ["admin.shared.privilege.tickets.open.description"] = "Öffne Support-Tickets aus der F1-Hilfe und antworte auf deine eigenen. Wird es verweigert, kann ein Spieler weiterhin die Tickets lesen, die er bereits hat.",
     ["admin.shared.privilege.tickets.open.name"] = "Support-Tickets öffnen",
     ["admin.shared.property.apply"] = "Anwenden",

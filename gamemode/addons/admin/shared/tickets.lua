@@ -40,12 +40,22 @@ MARAUTH_PRIV_TICKETS_OPEN = "admin.tickets.open"
 -- The Support section of the Admin tab, which is also what lets someone work the queue in game. Their website role still decides what they may change there.
 MARAUTH_PRIV_TICKETS_DESK = MARAUTH_PRIV_PREFIX_SECTION .. "tickets"
 
+-- Hiding the ticket board on the HUD from the rest of staff, for the whole server. Declared at `superadmin`, and whoever holds it keeps seeing the board while it is hidden.
+MARAUTH_PRIV_TICKETS_BOARD = "admin.tickets.board"
+
 if ( istable(marauth.usergroup) and isfunction(marauth.usergroup.RegisterPrivilege) ) then
     marauth.usergroup:RegisterPrivilege(MARAUTH_PRIV_TICKETS_OPEN, {
         name        = "@admin.shared.privilege.tickets.open.name",
         description = "@admin.shared.privilege.tickets.open.description",
         category    = MARAUTH_PRIV_CATEGORY_GENERAL,
         minAccess   = "user",
+    })
+
+    marauth.usergroup:RegisterPrivilege(MARAUTH_PRIV_TICKETS_BOARD, {
+        name        = "@admin.shared.privilege.tickets.board.name",
+        description = "@admin.shared.privilege.tickets.board.description",
+        category    = MARAUTH_PRIV_CATEGORY_PANEL,
+        minAccess   = "superadmin",
     })
 end
 

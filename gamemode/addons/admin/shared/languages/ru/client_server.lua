@@ -276,6 +276,8 @@ marauth.language:Register("ru", {
     ["admin.server.tickets.account"] = "Обращения в поддержку требуют аккаунта Steam.",
     ["admin.server.tickets.assign.badtarget"] = "Этот пользователь не может вести обращение.",
     ["admin.server.tickets.assign.refused"] = "Это обращение сейчас нельзя назначить.",
+    ["admin.server.tickets.board.hidden"] = "HUD обращений теперь скрыт от персонала.",
+    ["admin.server.tickets.board.shown"] = "Персонал снова видит HUD обращений.",
     ["admin.server.tickets.busy"] = "Всё ещё обрабатываю ваши последние запросы. Подождите немного.",
     ["admin.server.tickets.change.unreadable"] = "Не удалось прочитать это изменение.",
     ["admin.server.tickets.close.refused"] = "Это обращение сейчас нельзя закрыть.",

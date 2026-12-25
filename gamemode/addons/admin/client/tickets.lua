@@ -1,12 +1,13 @@
 --- Client half of the ticket desk: the local copy of the player's own tickets, the staff queue and the conversation on screen, the requests that change them, and the alerts that tell the player something happened.
 ---
---- The server pushes every change as it happens, so the copies here are kept current rather than polled. Panels listen for `OnTicketsChanged(view, ticketID, event)`, `OnTicketThreadChanged(ticketID)` and `OnTicketDeskStateChanged(bAvailable)` and redraw from these tables.
+--- The server pushes every change as it happens, so the copies here are kept current rather than polled. Panels listen for `OnTicketsChanged(view, ticketID, event)`, `OnTicketThreadChanged(ticketID)`, `OnTicketDeskStateChanged(bAvailable)` and `OnTicketBoardStateChanged(bHidden)` and redraw from these tables.
 ---@realm client
 
 local tickets = marauth.admin.tickets
 local kit = marauth.kit
 
 tickets.bAvailable = tickets.bAvailable == true
+tickets.bBoardHidden = tickets.bBoardHidden == true
 tickets.mine = tickets.mine or { tickets = {}, byID = {}, bLoaded = false }
 tickets.desk = tickets.desk or { tickets = {}, byID = {}, bLoaded = false, handlers = {} }
 tickets.desk.moveTargets = tickets.desk.moveTargets or {}
@@ -384,6 +385,15 @@ function tickets:RequestDesk()
     net.SendToServer()
 end
 
+--- Asks the server to hide the ticket board from the rest of staff, or to show it to them again.
+---@realm client
+---@param bHidden boolean
+function tickets:RequestBoardHidden(bHidden)
+    net.Start("marauth.tickets.board")
+        net.WriteBool(bHidden == true)
+    net.SendToServer()
+end
+
 --- Opens one conversation and keeps it current while it stays open. `panel` is what shows it, so alerts about it are held back while it is visible.
 ---@realm client
 ---@param ticketID string
@@ -642,6 +652,12 @@ net.Receive("marauth.tickets.state", function()
     if ( tickets.bAvailable and !bWas ) then
         tickets:Resync()
     end
+end)
+
+net.Receive("marauth.tickets.board", function()
+    tickets.bBoardHidden = net.ReadBool()
+
+    hook.Run("OnTicketBoardStateChanged", tickets.bBoardHidden)
 end)
 
 net.Receive("marauth.tickets.mine", function()

@@ -151,7 +151,7 @@ local function sortHeld(a, b)
     return a.summary.id < b.summary.id
 end
 
---- Whether the board should be drawn this frame: the option is on, the local player may work the desk (which an off-duty member of staff may not), the queue is loaded, and nothing is covering the game. Deliberately ignores `ShouldDrawMarauthHUD`, because observer mode hides the player HUD and observing is exactly when staff need the queue. `ShouldDrawTicketHUD(client)` returning false hides it.
+--- Whether the board should be drawn this frame: the option is on, the local player may work the desk (which an off-duty member of staff may not), a superadmin has not hidden the board from staff (whoever may hide it keeps seeing it), the queue is loaded, and nothing is covering the game. Deliberately ignores `ShouldDrawMarauthHUD`, because observer mode hides the player HUD and observing is exactly when staff need the queue. `ShouldDrawTicketHUD(client)` returning false hides it.
 ---@realm client
 ---@return boolean bDraw
 function tickets:ShouldDrawHUD()
@@ -159,6 +159,7 @@ function tickets:ShouldDrawHUD()
     if ( !IsValid(client) ) then return false end
     if ( marauth.option:Get("tickets.hud", true) == false ) then return false end
     if ( !client:HasPrivilege(MARAUTH_PRIV_TICKETS_DESK) ) then return false end
+    if ( self.bBoardHidden and !client:HasPrivilege(MARAUTH_PRIV_TICKETS_BOARD) ) then return false end
     if ( !self.bAvailable or !self.desk.bLoaded or self.desk.denied ) then return false end
     if ( gui.IsGameUIVisible() or client:IsUsingCamera() ) then return false end
 

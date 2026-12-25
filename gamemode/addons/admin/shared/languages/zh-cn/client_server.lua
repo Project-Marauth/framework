@@ -254,6 +254,8 @@ marauth.language:Register("zh-cn", {
     ["admin.server.tickets.account"] = "支持工单需要一个 Steam 账号。",
     ["admin.server.tickets.assign.badtarget"] = "该对象无法认领工单。",
     ["admin.server.tickets.assign.refused"] = "该工单现在无法分配。",
+    ["admin.server.tickets.board.hidden"] = "工单 HUD 现已对工作人员隐藏。",
+    ["admin.server.tickets.board.shown"] = "工作人员又能看到工单 HUD 了。",
     ["admin.server.tickets.busy"] = "仍在处理你之前的几个请求，请稍候。",
     ["admin.server.tickets.change.unreadable"] = "无法读取该更改。",
     ["admin.server.tickets.close.refused"] = "该工单现在无法关闭。",

@@ -865,6 +865,8 @@ marauth.language:Register("tr", {
     ["admin.shared.privilege.physgun.walls.name"] = "Physgun ile Duvarlardan Geç",
     ["admin.shared.privilege.records.description"] = "Herkesin profilini ve kaydını okuyun; yetkili akışındaki moderasyon satırlarını görün.",
     ["admin.shared.privilege.records.name"] = "Kayıtlar Bölümü",
+    ["admin.shared.privilege.tickets.board.description"] = "HUD'daki talep panosunu diğer tüm yetkililerden gizleyin veya yeniden gösterin. Bu yetkiye sahip olanlar pano gizliyken de görmeye devam eder.",
+    ["admin.shared.privilege.tickets.board.name"] = "Talep HUD'unu Yetkililerden Gizle",
     ["admin.shared.privilege.tickets.open.description"] = "F1 Yardım bölümünden destek talepleri açın ve kendi taleplerinize yanıt verin. Bunu engellemek, oyuncunun mevcut taleplerini okumaya devam etmesine izin verir.",
     ["admin.shared.privilege.tickets.open.name"] = "Destek Talepleri Aç",
     ["admin.shared.property.apply"] = "Uygula",

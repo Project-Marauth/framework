@@ -276,6 +276,8 @@ marauth.language:Register("uk", {
     ["admin.server.tickets.account"] = "Для звернень до підтримки потрібен обліковий запис Steam.",
     ["admin.server.tickets.assign.badtarget"] = "Цей гравець не може вести звернення.",
     ["admin.server.tickets.assign.refused"] = "Це звернення зараз не можна призначити.",
+    ["admin.server.tickets.board.hidden"] = "HUD звернень тепер приховано від персоналу.",
+    ["admin.server.tickets.board.shown"] = "Персонал знову бачить HUD звернень.",
     ["admin.server.tickets.busy"] = "Ще опрацьовуємо ваші останні запити. Зачекайте трохи.",
     ["admin.server.tickets.change.unreadable"] = "Цю зміну не вдалося прочитати.",
     ["admin.server.tickets.close.refused"] = "Це звернення зараз не можна закрити.",
