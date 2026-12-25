@@ -98,5 +98,5 @@ Anything map-specific belongs in `config/maps/<mapname>.lua`, which only loads o
 
 - New gameplay goes in `gamemode/addons/<name>/`, not `gamemode/src/`. See [Addons and File Loading](03-addons-and-file-loading.md).
 - Register data through framework APIs. Do not reach into `marauth.*` internals.
-- Network only through `marauth.net`, and persist only through `marauth.database` or `marauth.util:WriteJSON`. See [Networking and Persistence](04-networking-and-persistence.md).
+- Network with `net` on registered `marauth.*` strings, and persist only through `marauth.database` or `marauth.util:WriteJSON`. See [Networking and Persistence](04-networking-and-persistence.md).
 - Ship content in your own folder, never in the framework's content tree.

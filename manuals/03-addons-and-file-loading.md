@@ -99,5 +99,5 @@ marauth.util:Include("marauth/gamemode/src/sh_util.lua")
 1. Create `gamemode/addons/<name>/boot.lua` with `ADDON.name`, `.description` and `.author`. Return `false` if a dependency is missing.
 2. Shared code goes in `shared/`, server code in `server/`, client code in `client/` (panels in `client/vgui/`). Handlers are `ADDON:EventName` methods, usually in a `hooks.lua` per realm.
 3. Register items, factions, classes and entities through their folders, and data through framework APIs. Do not write into `marauth.*` tables from addon code.
-4. Send networking through `marauth.net` ([Networking and Persistence](04-networking-and-persistence.md)) and log through `marauth.util:Print*` ([Code Style and Logging](07-code-style-and-logging.md)).
+4. Register network strings in `server/network_strings.lua` ([Networking and Persistence](04-networking-and-persistence.md)) and log through `marauth.util:Print*` ([Code Style and Logging](07-code-style-and-logging.md)).
 5. Never put gameplay in the framework's `src/` tree. For a schema's own setup, see [Creating a Schema](02-creating-a-schema.md).

@@ -31,9 +31,9 @@ The framework is a base gamemode your game (a **schema**) derives from. Out of t
 - **Grid inventory**: spatial inventories with stacking, equipment and apparel slots, item definitions, and a normalized give/take API with typed failure codes.
 - **Schema separation**: your setting lives in its own gamemode that derives from `marauth`; one database prefix isolates its characters, inventories, and items completely.
 - **Addons**: gameplay features packaged as self-contained addon folders with automatic hook attachment, entity registration, and dependency bail-out.
-- **Networking**: a single multiplexed net string with binary SFS payloads, send queuing, per-player rate limiting, and entity sync vars.
+- **Networking**: the engine's own `net` library with one named string per message, a flood guard with per-player limits, and entity sync vars.
 - **Persistence**: SQLite by default, MySQL by config, all async, plus JSON helpers for map and config data and a player options system.
-- **Roleplay services**: factions, classes, chat, commands, storage, crafting, currency, progression, voice, quizzes, and more, across 33 framework services.
+- **Roleplay services**: factions, classes, chat, commands, storage, crafting, currency, progression, voice, quizzes, and more, across 50 framework services.
 - **A UI toolkit**: shared fonts, palette, and panel primitives, plus a Steam Workshop content gate for schemas that ship custom content.
 
 ## Getting started

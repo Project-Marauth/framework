@@ -7,7 +7,7 @@ These guides introduce you to Marauth. Read them in order: they go from "I have 
 | [Getting Started](01-getting-started.md) | What Marauth is, installing it, first boot, and where things live. |
 | [Creating a Schema](02-creating-a-schema.md) | Building your own game from the skeleton: factions, classes, items, config and hooks. |
 | [Addons and File Loading](03-addons-and-file-loading.md) | Packaging gameplay as addons, and how files are loaded into the right realm. |
-| [Networking and Persistence](04-networking-and-persistence.md) | Sending data through `marauth.net`, and storing it through SQL, JSON and player options. |
+| [Networking and Persistence](04-networking-and-persistence.md) | Sending data with `net` and the flood guard, and storing it through SQL, JSON and player options. |
 | [Players, Characters and Inventories](05-players-characters-and-inventories.md) | The accessors you call for characters, items, equipment and failure codes. |
 | [UI and HUD](06-ui-and-hud.md) | Fonts, colors, panels, menu tabs and the shader-backed HUD layers. |
 | [Code Style and Logging](07-code-style-and-logging.md) | The GLua style every Marauth repo follows, and the framework printers. |
