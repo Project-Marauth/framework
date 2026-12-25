@@ -26,7 +26,7 @@ DarkRP is a job-based roleplay gamemode, not a framework. It derives from Sandbo
 | `darkrpmodification/lua/darkrp_language/` | None |
 | `MySQLite.query`, `begin`, `commit` | `marauth.mysql` builders, `marauth.database:Batch` |
 | `darkrp_player` table | `characters` table plus `currency_<type>` stored sync vars |
-| `util.AddNetworkString`, `net.Start` | `marauth.net:Hook`, `marauth.net:Start` |
+| `util.AddNetworkString`, `net.Start` | Same stock calls. Register each string once on the server, before its first `net.Start`. |
 | `DarkRP.log` | `marauth.util:Print*` |
 | `ply:IsAdmin()`, `IsSuperAdmin()` | `client:IsAdmin()`, `client:IsSuperAdmin()` (tier-aware) |
 | CAMI calls | `client:HasPrivilege(id)` |
@@ -327,7 +327,7 @@ Server-only values go in `src/config/sv_general.lua`. Map-specific overrides go 
 
 ## Networking
 
-DarkRPVars and `net` calls become sync vars for state and `marauth.net` for messages. Do not call `net.Start` yourself.
+DarkRPVars become sync vars for state. `net` messages stay stock `net`: register each string once on the server with `util.AddNetworkString`, then send with `net.Start`.
 
 ```lua
 -- DarkRP
@@ -344,14 +344,27 @@ client:SetLocalSyncVar("salary", 45)
 `MARAUTH_SYNC_TYPE_*` picks the recipients (`ALL`, `PAS`, `PVS`, `RECIPIENTS`, `RECIPIENTS_OMIT`). `SetLocalSyncVar` sends to the owner only, which is `setSelfDarkRPVar`. No registration is needed. A value that must survive a restart goes through `SetStoredSyncVar` on the character. DarkRPVarChanged becomes `EntitySyncVarChanged` and `CharacterStoredSyncVarChanged`.
 
 ```lua
--- Marauth: validate every payload on the server
-marauth.net:Hook("myschema.drink", function(client, itemClass)
-    if ( !isstring(itemClass) ) then return end
+-- Server: register the string in the strings file of the feature that owns it
+util.AddNetworkString("myschema.drink")
+
+-- Server: the receiver, which validates the payload
+net.Receive("myschema.drink", function(len, client)
+    local itemClass = net.ReadString()
+    if ( itemClass == "" or #itemClass > 64 ) then return end
     if ( !client:HasItem(itemClass) ) then return end
 
     client:TakeItem(itemClass, 1)
 end)
+
+-- Client
+net.Start("myschema.drink")
+    net.WriteString("water")
+net.SendToServer()
 ```
+
+The handler checks that the player holds the item before it takes one. A handler that acts on another player or a world entity must also check distance and, for staff actions, `client:HasPrivilege(id)`.
+
+Only names that start with `marauth.` get the flood guard's cooldown and budget. `myschema.drink` has no such prefix, so it is unthrottled. Either give the string the `marauth.` prefix, or keep your own cooldown in the receiver.
 
 ## Persistence
 
@@ -463,6 +476,6 @@ DarkRP fonts (`DarkRPHUD1`, `Trebuchet24`) become `marauth.fonts:Create("marauth
 7. Port each `defineChatCommand` to `marauth.command:Add` with `privilege`. Port chat prefixes to chat classes.
 8. Replace `MySQLite` calls with `marauth.mysql` builders and `darkrp_player` with the `characters` table.
 9. Rebuild doors, arrest, laws, lockdown, agendas, group chats and demotion as addons, one folder each under `gamemode/addons/`.
-10. Validate every `marauth.net` payload on the server. Check privileges with `HasPrivilege`.
+10. Validate every `net.Receive` payload on the server. Check privileges with `HasPrivilege`.
 11. Rebuild the F4 menu as F1 tab buttons, the HUD on `marauth.hud`, and fonts with `marauth.fonts`.
 12. Test on a development server: each class change, each purchase, and each character save and reload.

@@ -30,7 +30,7 @@ Parallax (`ax.*` namespace, MIT, version 2.3.38 in the source you port from) is 
 | `ax.chat:Add(key, def)` | `marauth.chat:Add(uniqueID, def)` |
 | `ax.config:Add` / `ax.config:Get` | `MARAUTH_CONFIG_*` globals |
 | `ax.option:Add` / `Get` / `Set` | `marauth.option:Add`, `Get`, `Set` |
-| `ax.net:Hook` / `ax.net:Start` | `marauth.net:Hook` / `marauth.net:Start` |
+| `ax.net:Hook` / `ax.net:Start` | `net.Receive` / `net.Start`, with each string registered by `util.AddNetworkString` on the server |
 | `ENTITY:SetRelay` / `GetRelay` | `ENTITY:SetSyncVar` / `GetSyncVar`. No global relay. |
 | `ax.database:AddToSchema` and the global `mysql` builder | `marauth.database.tables`, `marauth.mysql`, `marauth.database:Table(key)` |
 | `ax.data:Get` / `Set` | `marauth.util:ReadJSON` / `WriteJSON` with `BuildDataPath` |
@@ -364,7 +364,7 @@ On the server, pass the client first: `marauth.option:Get(client, "ui.compactCha
 
 ## Networking
 
-The net API keeps its shape, so most of this port is renaming. Validate every payload on the server.
+Parallax's `ax.net` calls map to stock `net` in Marauth. Each message has its own string, registered once on the server with `util.AddNetworkString`. Each value is written and read by hand, in the same order. Validate every payload on the server.
 
 ### Parallax
 
@@ -379,8 +379,13 @@ ax.net:Start("example.setLevel", 5)
 ### Marauth
 
 ```lua
-marauth.net:Hook("example.setLevel", function(client, level)
-    if ( !isnumber(level) or level < 0 or level > 10 ) then return end
+-- Server: register the string in the strings file of the feature that owns it
+util.AddNetworkString("example.setLevel")
+
+-- Server: the receiver
+net.Receive("example.setLevel", function(len, client)
+    local level = net.ReadUInt(4)
+    if ( level > 10 ) then return end
 
     local character = client:GetCharacter()
     if ( !character ) then return end
@@ -388,12 +393,17 @@ marauth.net:Hook("example.setLevel", function(client, level)
     character:SetStoredSyncVar("level", level)
 end)
 
-marauth.net:Start("example.setLevel", 5)
+-- Client
+net.Start("example.setLevel")
+    net.WriteUInt(5, 4)
+net.SendToServer()
 ```
 
-- Marauth sends everything through the single `marauth.net.msg` string. Do not call `net.Start` yourself.
-- `marauth.net:Hook` takes an optional `bNoDelay`. The per-player, per-name cooldown is `MARAUTH_CONFIG_NET_COOLDOWN` (0.1 s), and the flood budget is `MARAUTH_CONFIG_NET_BUDGET`.
-- `StartOmit`, `StartPVS` and `StartPAS` keep the same shape.
+- Only names that start with `marauth.` are covered by the flood guard. `example.setLevel` has no prefix, so it gets no cooldown and no budget. A schema string either uses the `marauth.` prefix or limits its own calls in the receiver.
+- The flood guard checks only messages that clients send. For a `marauth.` name, a second message inside `MARAUTH_CONFIG_NET_COOLDOWN` (0.1 s) is dropped, not queued. Each player is also held to `MARAUTH_CONFIG_NET_BUDGET` (120) messages a second across all names.
+- For a message a client sends on its own clock, such as held keys, call `marauth.flood:Exempt("marauth.<name>")`. It skips the cooldown but still counts against the budget.
+- Stock net has no `StartOmit`, `StartPVS` or `StartPAS`. Call `net.Start`, write the values, then send with `net.SendOmit(client)`, `net.SendPVS(pos)` or `net.SendPAS(pos)`.
+- A handler that acts on another player or a world entity must also check distance. Staff actions must check `client:HasPrivilege(id)`.
 - Entity relay (`ent:SetRelay(name, value, bNoNetworking, recipients)`) becomes `ent:SetSyncVar(var, value, syncType?, recipientArg?)`, where `syncType` is a `MARAUTH_SYNC_TYPE_*` constant. Read with `ENTITY:GetSyncVar(var, fallback)`. Marauth has no global relay, so store global values on an entity or in a JSON file.
 
 ## Persistence
@@ -525,7 +535,7 @@ Menus. Build them on `marauth.kit`, not on the `ax.*` derma panels. Read [UI and
 5. Turn each character variable into a stored sync var with accessors on `marauth.character.meta`. Move money calls to `GiveCurrency`, `TakeCurrency` and `SetCurrency`, with a reason.
 6. Rewrite `inventory:AddItem` and `:HasItem` as `client:GiveItem`, `client:HasItem` and `client:TakeItem`, and handle the failure codes above.
 7. Move each `modules/<name>/` to `gamemode/addons/<name>/` with a `boot.lua`. Move prefixed files into `shared/`, `server/` and `client/`.
-8. Replace `ax.net` with `marauth.net`, `SetRelay` with `SetSyncVar`, and the `mysql` builder with `marauth.mysql` and `marauth.database:Table`. Validate every payload on the server.
+8. Replace `ax.net` with stock `net`, registering each string with `util.AddNetworkString` on the server. Replace `SetRelay` with `SetSyncVar`, and the `mysql` builder with `marauth.mysql` and `marauth.database:Table`. Validate every payload on the server.
 9. Rewrite tabs and fonts with `CreateTabButtons`, `marauth.fonts:Create` and `MARAUTH_COLOR_*`. Replace theme helpers with plain drawing.
 10. Replace `ax.util:Print*` with `marauth.util:Print*`, and drop `timeFilter` from `IncludeDirectory`.
 11. Test each addon on a copy of your server, and check the realm of each file and the boot log.

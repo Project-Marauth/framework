@@ -23,7 +23,7 @@ Read [Players, Characters and Inventories](../05-players-characters-and-inventor
 | Numbered `impulse.RegisterChatClass` | `marauth.chat:Add` with a name |
 | `impulse.Config.*` | `MARAUTH_CONFIG_*` globals in `config/` |
 | `impulse.DefineSetting` | `marauth.option:Add` |
-| `net.Receive` / `netstream` | `marauth.net:Hook` / `marauth.net:Start` |
+| `net.Receive` / `netstream` | `net.Receive` / `net.Start`, with each string registered by `util.AddNetworkString`. No `netstream` equivalent, so page large payloads. |
 | `mysql:Select("impulse_players")` | `marauth.mysql:Select(marauth.database:Table("characters"))` |
 | `impulse.Data.Write` / `Read` | Schema table, or `marauth.util:WriteJSON` / `ReadJSON` |
 | `ply:Notify(text)` | `client:Notify(text, typeId, duration)` |
@@ -333,11 +333,16 @@ Read with `marauth.option:Get(id, fallback)` and write with `marauth.option:Set(
 
 ## Networking
 
-impulse adds strings with `util.AddNetworkString`, reads them with `net.Receive`, and uses `netstream` for larger payloads. Marauth sends everything through one net string, `marauth.net.msg`. Do not call `net.Start` or `net.Receive` in marauth code.
+impulse adds strings with `util.AddNetworkString`, reads them with `net.Receive`, and uses `netstream` for larger payloads. Marauth uses stock `net` for both. Each message gets its own string, registered once on the server. A message is capped at 64 KB, so page anything larger.
 
 ```lua
-marauth.net:Hook("example.water.rename", function(client, name)
-    if ( !isstring(name) or #name > 24 ) then return end
+-- Server: register the string in the strings file of the feature that owns it
+util.AddNetworkString("example.water.rename")
+
+-- Server: the receiver
+net.Receive("example.water.rename", function(len, client)
+    local name = net.ReadString()
+    if ( name == "" or #name > 24 ) then return end
 
     local character = client:GetCharacter()
     if ( !character ) then return end
@@ -345,11 +350,16 @@ marauth.net:Hook("example.water.rename", function(client, name)
     character:SetName(name, client)
 end)
 
-marauth.net:Start("example.water.rename", "New Name")
+-- Client
+net.Start("example.water.rename")
+    net.WriteString("New Name")
+net.SendToServer()
 ```
 
-- `marauth.net:Start(target, name, ...)` takes `nil` (everyone), a player or a list. Each name has a per-player cooldown (`MARAUTH_CONFIG_NET_COOLDOWN`, 0.1 s by default) unless you pass `bNoDelay`.
-- impulse checks the rate and the type. Marauth handlers must also check range, distance and permission on the server every time. A client value is a request, not a fact.
+- Send with `net.Send(client)` for one player, `net.Send(players)` for a list, `net.Broadcast()` for everyone, or `net.SendOmit`, `net.SendPVS` and `net.SendPAS` for the other targets. Call each after the writes. The flood guard only limits messages that clients send, so these are not limited.
+- Only names that start with `marauth.` get the flood guard. It allows one message per `MARAUTH_CONFIG_NET_COOLDOWN` (0.1 s) per name, and `MARAUTH_CONFIG_NET_BUDGET` (120) messages a second per player. A message inside the cooldown is dropped, not queued.
+- The `example.` name above gets neither limit. A schema string either uses the `marauth.` prefix or keeps its own cooldown in the receiver. For input on its own clock, such as held keys, call `marauth.flood:Exempt("marauth.<name>")`, which skips the cooldown but still counts against the budget.
+- The guard never reads the payload. Check type, range, length, distance and permission in every handler. A client value is a request, not a fact.
 
 ## Persistence
 
@@ -443,7 +453,7 @@ Schema hooks are `function SCHEMA:Name(...)` in `src/hooks/`. impulse plugin hoo
 5. Split each `impulse_players` field into a character stored sync var, a schema table row, or currency. Replace each `SYNC_*` call using the table in Characters and money.
 6. Rewrite each command with `marauth.command:Add` and its `arguments`. Rewrite each chat class with `marauth.chat:Add`, and move ranges into `hearDistance`.
 7. Move `impulse.Config.*` into `MARAUTH_CONFIG_*` globals, and server secrets into `config/sv_general.lua`.
-8. Replace every `net.Receive` and `netstream.Hook` with `marauth.net:Hook`. Check type, range, distance and permission in every handler.
+8. Register each message string with `util.AddNetworkString` on the server. Replace every `netstream.Hook` with `net.Receive`. Replace each `netstream.Start` sent from the server with `net.Start` and `net.Send`, and each one sent from a client with `net.Start` and `net.SendToServer`. Check type, range, length, distance and permission in every handler.
 9. Replace every `impulse_*` table name with `marauth.database:Table(...)`, and declare your own tables in `marauth.database.tables`.
 10. Map ops commands to the admin addon's commands and sections. Build the rest as addons under `gamemode/addons/`.
 11. Replace `MsgC` and `print` with `marauth.util:Print*`. Rebuild the UI last, with the menu kit and `marauth.fonts`.
