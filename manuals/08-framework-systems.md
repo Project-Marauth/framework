@@ -160,6 +160,7 @@ Players open and follow their support tickets from F1, Help, Support, and staff 
 - Lives in `gamemode/addons/admin/` (`server/tickets/`, `client/vgui/tickets/`, `shared/tickets.lua`) (`marauth.admin.tickets`).
 - `admin.tickets.open` lets a player open tickets and reply to their own. Denying it still lets them read the tickets they have.
 - `admin.section.tickets` shows the Support section to staff. The platform also checks the staff member's website role for each action.
+- `admin.tickets.board` (superadmin by default) adds a button to the Support section that hides the ticket HUD from all other staff, or shows it again. The choice applies to the whole server and survives a restart. Staff can still work the queue from F1.
 - `marauth.admin.tickets:SetBackend({ name, IsAvailable, Send })` registers a backend. Relay is the reference backend, and requests time out after 12 seconds.
 - `OnTicketUpdated(update)` runs on the server for any ticket change, and `OnPlayerOpenedTicket(client, summary)` runs when a player opens one.
 - `MARAUTH_CONFIG_TICKETS_WEBSITE` sets the website link used until the platform reports its own address.
