@@ -85,7 +85,7 @@ function marauth.schema:Initialize()
     SCHEMA.uniqueID = SCHEMA.uniqueID or active
 
     if ( active == "marauth" ) then
-        SCHEMA.name = SCHEMA.name or GM.Name
+        SCHEMA.name = SCHEMA.name or GAMEMODE.Name
         self:AttachHooks(SCHEMA)
 
         hook.Run("OnSchemaLoaded")
