@@ -21,7 +21,7 @@ Port in layers, and get each layer booting before you start the next.
 2. **Start from the skeleton.** Copy `marauth-skeleton`, rename it and set its database prefix. Do not try to run old files unchanged inside Marauth.
 3. **Move the data definitions.** Factions, classes and items are plain tables in every framework. Rewrite them into `src/factions/`, `src/classes/` and `src/items/` with Marauth's field names.
 4. **Move the gameplay.** Each plugin or module becomes an addon under `gamemode/addons/<name>/`. Realm comes from its `shared/`, `server/` and `client/` folders, not filename prefixes.
-5. **Rewire the plumbing.** Replace the old net library with `marauth.net`, the old database layer with `marauth.database`, and loose `print` calls with `marauth.util:Print*`. See [Networking and Persistence](../04-networking-and-persistence.md).
+5. **Rewire the plumbing.** Replace the old net library with stock `net`: register each string with `util.AddNetworkString`, send with `net.Start`, and read with `net.Receive`. Replace the old database layer with `marauth.database`, and loose `print` calls with `marauth.util:Print*`. See [Networking and Persistence](../04-networking-and-persistence.md).
 6. **Rebuild the UI last.** Old derma rarely fits Marauth's menus. Use the shared fonts, colors and components described in [UI and HUD](../06-ui-and-hud.md).
 
 ## Item functions become actions
@@ -54,7 +54,7 @@ For the plain "use and consume" case you do not need an action at all. Give the 
 ## What never carries over
 
 - **Player data.** Each framework stores characters, inventories and money in its own tables and formats. Marauth does not read them. If you must keep progress, write a one-off server script that reads the old rows and creates Marauth characters through the framework API, and run it once on a copy of the database.
-- **Trust in the client.** Some older frameworks act on client-sent values without checking them. Every `marauth.net` handler you port must check types, ranges, distance and permission on the server again.
+- **Trust in the client.** Some older frameworks act on client-sent values without checking them. Every `net.Receive` handler you port must check types, ranges, distance and permission on the server again.
 - **Global namespaces.** Do not recreate `Clockwork`, `nut`, `ix`, `ax`, `impulse` or `DarkRP` as compatibility shims. Put your own code on `marauth.<yourschema>` and call the Marauth API directly.
 
 The style every ported file should follow is in [Code Style and Logging](../07-code-style-and-logging.md).

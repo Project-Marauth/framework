@@ -24,7 +24,7 @@ Clockwork is a roleplay framework by Cloud Sixteen, with `Clockwork.*` libraries
 | `Clockwork.chatBox:RegisterClass`, `AddInRadius` | `marauth.chat:Add(uniqueID, def)`, `marauth.chat:Send` |
 | `Clockwork.config:Add(key, value, ...)` | `MARAUTH_CONFIG_*` globals in `gamemode/src/config/` |
 | `Clockwork.setting:AddCheckBox` | `marauth.option:Add(id, type, default, data)` |
-| `Clockwork.datastream:Hook` / `Start` | `marauth.net:Hook` / `Start` |
+| `Clockwork.datastream:Hook` / `Start` | `net.Receive` / `net.Start`, with the string registered by `util.AddNetworkString` |
 | `Clockwork.database:Select` / `Insert` / `Update` | `marauth.mysql`, tables from `marauth.database:Table(key)` |
 | `Clockwork.kernel:SaveSchemaData` | `marauth.util:WriteJSON` / `ReadJSON` with `BuildDataPath` |
 | `Clockwork.player:Notify(player, text, class, icon)` | `PLAYER:Notify(text, typeId, duration)` |
@@ -317,7 +317,9 @@ Theme colors and fonts (`Clockwork.option:SetColor`, `SetFont`) become your own 
 
 ## Networking
 
-Clockwork's datastream has `Hook(name, callback)` on both realms and `Start` on each side. `marauth.net` has the same shape. Every message travels through one net string, and callbacks take `(client, ...)` on the server. Each name has a cooldown and a budget (`MARAUTH_CONFIG_NET_COOLDOWN`, `MARAUTH_CONFIG_NET_BUDGET`).
+Clockwork's datastream has `Hook(name, callback)` on both realms and `Start` on each side. Marauth uses stock Garry's Mod `net` instead. Each message gets its own string. The server registers it once with `util.AddNetworkString`, in `gamemode/addons/<name>/server/network_strings.lua` for an addon. `net.Receive` reads the values in the order they were written. On the server the callback takes `(len, client)`, not `(client, ...)`.
+
+The flood guard only checks names that start with `marauth.`. It lets each name through once per `MARAUTH_CONFIG_NET_COOLDOWN` (0.1 seconds by default), and each player may send `MARAUTH_CONFIG_NET_BUDGET` messages a second (120 by default). A `marauth.` name that a client sends on its own clock can skip the cooldown with `marauth.flood:Exempt(name)`. A schema string such as `myschema.say` is not checked at all. Name it `marauth.myschema.<action>` to get the guard, or keep the name and limit its rate in the receiver.
 
 ### Clockwork
 
@@ -329,16 +331,27 @@ Clockwork.datastream:Start("PlayerSay", text);
 ### Marauth
 
 ```lua
-marauth.net:Hook("myschema.say", function(client, text)
+util.AddNetworkString("myschema.say")
+
+net.Receive("myschema.say", function(len, client)
+    local text = net.ReadString()
+
+    if ( !marauth.util:IsValidPlayer(client) ) then return end
     if ( !isstring(text) or #text > MARAUTH_CONFIG_CHAT_MESSAGE_MAX ) then return end
 
     marauth.chat:HandleSay(client, text)
 end)
-
-marauth.net:Start("myschema.say", text)
 ```
 
-Validate every payload on the server. Never assume the client sent what you expect. Check the type, the length, the range, the distance and the privilege each time. Use `marauth.net:StartPVS` or `StartPAS` for messages only nearby players should get.
+The client sends the line with the same string:
+
+```lua
+net.Start("myschema.say")
+    net.WriteString(text)
+net.SendToServer()
+```
+
+Validate every payload on the server. Never assume the client sent what you expect. Check the type, the length, the range, the distance and the privilege each time. From the server, use `net.SendPVS(position)` or `net.SendPAS(position)` for messages only nearby players should get.
 
 ## Persistence
 
@@ -411,7 +424,7 @@ hook.Add("CreateTabButtons", "myschema.tab.buttons", function(buttons)
 end)
 ```
 
-Build panels with the menu kit (`marauth.kit`, reference in `.claude/menu-kit.md`) and read [UI and HUD](../06-ui-and-hud.md). Name fonts `marauth.<context>.<style>` with `marauth.fonts:Create`. Colors are the `MARAUTH_COLOR_*` constants plus your schema's own in `src/core/`. Clockwork's HUD bars have no counterpart. Draw a layer with `marauth.hud:RegisterLayer(id, { event, shader, order })`, or hide the framework HUD through `ShouldDrawMarauthHUD` ([HUD](../../libraries/marauth/hud.md)).
+Build panels with the menu kit (`marauth.kit`) and read [UI and HUD](../06-ui-and-hud.md). Name fonts `marauth.<context>.<style>` with `marauth.fonts:Create`. Colors are the `MARAUTH_COLOR_*` constants plus your schema's own in `src/core/`. Clockwork's HUD bars have no counterpart. Draw a layer with `marauth.hud:RegisterLayer(id, { event, shader, order })`, or hide the framework HUD through `ShouldDrawMarauthHUD` ([HUD](../../libraries/marauth/hud.md)).
 
 ## Systems to rebuild or replace
 
@@ -438,6 +451,6 @@ Build panels with the menu kit (`marauth.kit`, reference in `.claude/menu-kit.md
 7. Replace character data keys with stored sync vars. Mark owner-only keys with `RegisterPrivateData`.
 8. Port commands to `marauth.command:Add`, with typed arguments and a privilege.
 9. Port chat by tuning the built-in classes first, then add the rest with `marauth.chat:Add`.
-10. Replace each datastream with `marauth.net`, and validate every payload on the server.
+10. Replace each datastream with a stock `net` string named `myschema.<action>`, registered with `util.AddNetworkString`, and validate every payload on the server.
 11. Replace each query with `marauth.mysql`, and declare tables with `marauth.database.tables`.
 12. Port each plugin to an addon with `boot.lua` and realm folders. Rebuild the UI last.

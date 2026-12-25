@@ -1,6 +1,6 @@
 # From Helix
 
-Helix is the NebulousCloud roleplay framework, with an `ix.*` namespace, plugins and a schema folder. Its layout is close to a Marauth schema, so the folders carry over. The big differences are in state and plumbing. Helix stores character fields as registered columns and networks with raw `net` messages. Marauth stores character state as stored sync vars and routes networking through `marauth.net`.
+Helix is the NebulousCloud roleplay framework, with an `ix.*` namespace, plugins and a schema folder. Its layout is close to a Marauth schema, so the folders carry over. The big differences are in state and plumbing. Helix stores character fields as registered columns and networks with raw `net` messages. Marauth stores character state as stored sync vars and also uses raw `net`, with one registered string per message and server-side checks on every payload.
 
 ## At a glance
 
@@ -20,7 +20,7 @@ Helix is the NebulousCloud roleplay framework, with an `ix.*` namespace, plugins
 | `ix.chat.Register` | `marauth.chat:Add` |
 | `ix.config.Add` / `ix.config.Get` | `MARAUTH_CONFIG_*` globals |
 | `ix.option.Add` / `ix.option.Get` | `marauth.option:Add` / `marauth.option:Get` |
-| `net.Start`, `net.Receive` | `marauth.net:Start`, `marauth.net:Hook` |
+| `net.Start`, `net.Receive` | `net.Start`, `net.Receive`, with each string registered by `util.AddNetworkString` on the server |
 | `SetNetVar`, `SetLocalVar` | `SetSyncVar`, `SetLocalSyncVar` |
 | `mysql` builder, `ix_*` tables | `marauth.mysql`, `marauth.database:Table(key)` |
 | `ix.data.Set` / `Get` | `marauth.util:WriteJSON` / `ReadJSON` with `BuildDataPath` |
@@ -319,7 +319,7 @@ marauth.option:Add("animationScale", "number", 1, {
 
 ## Networking
 
-Helix `ix.net` is a store for net vars, not a message layer. Marauth sends messages through one net string, and it replicates state through sync vars.
+Helix `ix.net` is a store for net vars, not a message layer. Marauth sends messages with stock `net`, one registered string per message, and replicates state through sync vars.
 
 ### Helix
 
@@ -332,15 +332,32 @@ end)
 
 ### Marauth
 
-```lua
-marauth.net:Hook("water.buy", function(client, count)
-    if ( !isnumber(count) or count < 1 or count > 5 ) then return end
-end)
+Register the string once on the server. In an addon, put the call in `gamemode/addons/<name>/server/network_strings.lua`. The handler checks the entity, its distance from the player and the count:
 
-marauth.net:Start("water.buy", 2)
+```lua
+util.AddNetworkString("myschema.buy")
+
+net.Receive("myschema.buy", function(len, client)
+    local vendor = net.ReadEntity()
+    local count = net.ReadUInt(8)
+
+    if ( !IsValid(vendor) or client:GetPos():Distance(vendor:GetPos()) > 150 ) then return end
+    if ( count < 1 or count > 5 ) then return end
+
+    client:GiveItem("water_bottle", count)
+end)
 ```
 
-Validate every payload on the server: type, range, distance and permission. Some Helix handlers trust the client, so do not copy that.
+The client sends the vendor and a count of two:
+
+```lua
+net.Start("myschema.buy")
+    net.WriteEntity(vendor)
+    net.WriteUInt(2, 8)
+net.SendToServer()
+```
+
+Validate every payload on the server: type, range, distance and permission. Check that the entity is the kind you expect, not only that it is valid. Some Helix handlers trust the client, so do not copy that. Names that start with `marauth.` get the flood guard's cooldown and budget. `myschema.buy` does not, so limit how often its handler runs if clients can spam it.
 
 Net vars become sync vars:
 
@@ -479,7 +496,7 @@ marauth.fonts:Create("marauth.myschema.label", "Roboto", 24)
 4. Rewrite `ITEM.functions` as `ITEM.actions` or an `OnUse` method on a base. Replace per-instance `item:SetData` with `marauth.item.row:UpdateData`.
 5. Replace `RegisterVar` with `SetStoredSyncVar`, and each money call with the currency calls.
 6. Rewrite each `ix.command.Add` with `MARAUTH_TYPE` arguments and each `ix.chat.Register` as `marauth.chat:Add`.
-7. Replace `net.Receive` with `marauth.net:Hook`, validate each payload, and turn net vars into sync vars.
+7. Register each `net.Receive` string with `util.AddNetworkString` in a server file, validate each payload, and turn net vars into sync vars.
 8. Replace `mysql` calls with `marauth.mysql` and `marauth.database:Table(key)`, and move each `ix.data` file to `BuildDataPath`.
 9. Move `ix.config` values into `MARAUTH_CONFIG_*` globals, and `ix.option` into `marauth.option:Add`.
 10. Replace `ix.log` and `print` with `marauth.util:Print*`, and rebuild the UI on `CreateTabButtons` and `marauth.fonts`.

@@ -21,7 +21,7 @@ NutScript 1.x is a roleplay framework on Sandbox with the `nut.*` namespace. It 
 | `nut.command.add` | `marauth.command:Add` |
 | `nut.chat.register`, `nut.chat.send` | `marauth.chat:Add`, `marauth.chat:Send` |
 | `nut.config.add`, `nut.config.get` | `MARAUTH_CONFIG_*` globals, set in files |
-| `netstream.Hook`, `netstream.Start` | `marauth.net:Hook`, `marauth.net:Start` |
+| `netstream.Hook`, `netstream.Start` | `net.Receive`, `net.Start`, with each string registered by `util.AddNetworkString` |
 | `setNetVar`, `getNetVar`, `setLocalVar` | `SetSyncVar`, `GetSyncVar`, `SetLocalSyncVar` |
 | `nut.db.*` | `marauth.database:Table` with `marauth.mysql` |
 | `nut.data.set`, `nut.data.get` | `marauth.util:WriteJSON`, `ReadJSON`, `BuildDataPath` |
@@ -416,7 +416,7 @@ Localisation. NutScript ships `L()` and language files. Marauth has no localisat
 
 ## Networking
 
-NutScript sends messages with `netstream` and replicates state with net vars. Marauth sends every message through one net string, `marauth.net.msg`, and replicates state through sync vars.
+NutScript sends messages with `netstream` and replicates state with net vars. Marauth sends each message on its own string with stock `net`, and replicates state through sync vars.
 
 ### NutScript
 
@@ -430,20 +430,37 @@ netstream.Start("myschema.trade", 10)
 
 ### Marauth
 
+Register the string once on the server. In an addon, put the call in `gamemode/addons/<name>/server/network_strings.lua`. The client sends only a count, and the server sets the price:
+
 ```lua
-marauth.net:Hook("myschema.trade", function(client, amount)
-    if ( !isnumber(amount) or amount < 1 or amount > 100 ) then return end
+util.AddNetworkString("myschema.trade")
+
+net.Receive("myschema.trade", function(len, client)
+    local count = net.ReadUInt(8)
+    if ( count < 1 or count > 5 ) then return end
 
     local character = client:GetCharacter()
     if ( !character ) then return end
 
-    character:GiveCurrency(amount, "default", "trade")
-end)
+    local price = count * 5
+    if ( !character:HasCurrency(price) ) then return end
 
-marauth.net:Start("myschema.trade", 10)
+    local bSuccess = client:GiveItem("water", count)
+    if ( !bSuccess ) then return end
+
+    character:TakeCurrency(price, "default", "trade")
+end)
 ```
 
-The NutScript handler trusts the amount and the caller. Do not port that. Validate every payload on the server. The marauth cooldown (`MARAUTH_CONFIG_NET_COOLDOWN`, 0.1 s per name) limits flooding, and `OnNetFloodDetected` fires when the budget is exceeded. Neither checks types or permissions for you.
+The client sends a count of two with the same string:
+
+```lua
+net.Start("myschema.trade")
+    net.WriteUInt(2, 8)
+net.SendToServer()
+```
+
+The NutScript handler trusts the amount and the caller. Do not port that. Validate every payload on the server: the range, the character, the price and whether the item fits. The flood guard only checks names that start with `marauth.`. It lets each name through once per `MARAUTH_CONFIG_NET_COOLDOWN` (0.1 seconds by default), and each player may send `MARAUTH_CONFIG_NET_BUDGET` messages a second (120 by default). A schema string such as `myschema.trade` gets neither, so limit how often its handler runs if clients can spam it. The guard does not check types or permissions for you either way.
 
 | NutScript | Marauth |
 | --- | --- |
@@ -622,7 +639,7 @@ end
 5. Move money to currency. Convert old balances with a one-off script on a copy of the database, never at runtime.
 6. Move commands to `marauth.command:Add`. Type each argument, and map `adminOnly` and `group` to `bAdminOnly` and a privilege.
 7. Move each plugin to `gamemode/addons/<name>/` with a `boot.lua`. Replace `sh_`, `sv_` and `cl_` prefixes with `shared/`, `server/` and `client/` folders.
-8. Replace `netstream` and net vars with `marauth.net` and sync vars. Check every payload on the server for type, range, distance and permission.
+8. Replace `netstream` with stock `net` strings registered by `util.AddNetworkString`, and replace net vars with sync vars. Check every payload on the server for type, range, distance and permission.
 9. Replace `nut.db` with `marauth.database.tables`, `marauth.database:Table` and `marauth.mysql`. Replace `nut.data` with `WriteJSON` and `BuildDataPath`.
 10. Rebuild the F1 tabs with `CreateTabButtons`, fonts with `marauth.fonts:Create`, bars as HUD layers, and colors with `MARAUTH_COLOR_*`.
 11. Boot the server and read the console. A broken file logs a warning and the boot continues, so the log is the only sign.
