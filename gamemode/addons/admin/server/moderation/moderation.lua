@@ -574,7 +574,7 @@ function moderation:Deliver(entry, target)
 
     if ( entry.kind == MARAUTH_MODERATION_KIND_KICK ) then
         local url = isstring(MARAUTH_CONFIG_BAN_URL) and MARAUTH_CONFIG_BAN_URL or ""
-        local message = isstring(MARAUTH_CONFIG_MODERATION_KICK_MESSAGE) and MARAUTH_CONFIG_MODERATION_KICK_MESSAGE or marauth.language:Get("admin.server.moderation.kick.message")
+        local message = isstring(MARAUTH_CONFIG_MODERATION_KICK_MESSAGE) and marauth.language:Translate(MARAUTH_CONFIG_MODERATION_KICK_MESSAGE) or marauth.language:Get("admin.server.moderation.kick.message")
         message = string.Replace(message, "{reason}", entry.reason != "" and entry.reason or marauth.language:Get("admin.server.moderation.noreason"))
         message = string.Trim(string.Replace(message, "{url}", url))
 
