@@ -291,6 +291,7 @@ marauth.language:Register("tr", {
     ["groups.notify.invited"] = "{1} gruba davet edildi.",
     ["groups.notify.invitedYou"] = "{1} sizi \"{2}\" grubuna davet etti.",
     ["groups.notify.joined"] = "\"{1}\" grubuna katıldınız.",
+    ["groups.notify.ledLimit"] = "Zaten yönetebileceğiniz kadar grup yönetiyorsunuz.",
     ["groups.notify.left"] = "Gruptan ayrıldınız.",
     ["groups.notify.moneyFailed"] = "Paranız şu anda alınamadı.",
     ["groups.notify.noCharacter"] = "Bu oyuncunun etkin bir karakteri yok.",

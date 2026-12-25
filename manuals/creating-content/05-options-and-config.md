@@ -601,6 +601,7 @@ Every name below is declared by the framework. The default is the value the code
 | Name | Default | Meaning |
 | --- | --- | --- |
 | `MARAUTH_CONFIG_GROUP_CREATION_COST` | `0` | Currency charged to the founder when a group is created. |
+| `MARAUTH_CONFIG_GROUP_MAX_LED` | `3` | Most groups one character may lead at the same time. 0 disables the limit. |
 | `MARAUTH_CONFIG_GROUP_COLOR_PRESETS` | 12 named colors | Presets shown next to the custom color mixer. |
 | `MARAUTH_CONFIG_GROUP_NAME_MIN` | `3` | Shortest group name. |
 | `MARAUTH_CONFIG_GROUP_NAME_MAX` | `32` | Longest group name. |

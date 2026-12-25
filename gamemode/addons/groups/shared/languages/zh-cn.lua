@@ -291,6 +291,7 @@ marauth.language:Register("zh-cn", {
     ["groups.notify.invited"] = "已邀请 {1} 加入团体。",
     ["groups.notify.invitedYou"] = "{1} 邀请你加入“{2}”。",
     ["groups.notify.joined"] = "你已加入“{1}”。",
+    ["groups.notify.ledLimit"] = "你领导的团体数量已达上限。",
     ["groups.notify.left"] = "你已离开团体。",
     ["groups.notify.moneyFailed"] = "现在无法扣除你的钱。",
     ["groups.notify.noCharacter"] = "该玩家没有活动角色。",

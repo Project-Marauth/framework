@@ -291,6 +291,7 @@ marauth.language:Register("en", {
     ["groups.notify.invited"] = "Invited {1} to the group.",
     ["groups.notify.invitedYou"] = "{1} invited you to \"{2}\".",
     ["groups.notify.joined"] = "You joined \"{1}\".",
+    ["groups.notify.ledLimit"] = "You already lead as many groups as you can.",
     ["groups.notify.left"] = "You left the group.",
     ["groups.notify.moneyFailed"] = "Your money could not be taken right now.",
     ["groups.notify.noCharacter"] = "That player has no active character.",

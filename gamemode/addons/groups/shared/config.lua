@@ -8,6 +8,9 @@
 -- Currency cost (default currency type) charged to the founder when a group is created.
 MARAUTH_CONFIG_GROUP_CREATION_COST = 0
 
+-- Most groups one character may lead at the same time. Founding another is refused past it. 0 disables the limit.
+MARAUTH_CONFIG_GROUP_MAX_LED = 3
+
 --- Named presets offered alongside the custom group color mixer.
 MARAUTH_CONFIG_GROUP_COLOR_PRESETS = {
     { name = "@groups.color.white", color = Color(235, 235, 235) },

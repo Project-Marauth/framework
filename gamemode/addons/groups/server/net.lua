@@ -159,6 +159,12 @@ net.Receive("marauth.groups.create", function(len, client)
         return
     end
 
+    local ledLimit = MARAUTH_CONFIG_GROUP_MAX_LED
+    if ( ledLimit > 0 and marauth.groups:GetLedCount(charID) >= ledLimit ) then
+        notify(client, "@groups.notify.ledLimit", true)
+        return
+    end
+
     local cleanName, nameError = resolveGroupName(name)
     if ( !cleanName ) then
         notify(client, nameError, true)

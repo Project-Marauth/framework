@@ -291,6 +291,7 @@ marauth.language:Register("ru", {
     ["groups.notify.invited"] = "Приглашение отправлено: {1}.",
     ["groups.notify.invitedYou"] = "{1} приглашает вас в группу «{2}».",
     ["groups.notify.joined"] = "Вы вступили в группу «{1}».",
+    ["groups.notify.ledLimit"] = "Вы уже возглавляете максимальное число групп.",
     ["groups.notify.left"] = "Вы вышли из группы.",
     ["groups.notify.moneyFailed"] = "Сейчас не удалось списать ваши деньги.",
     ["groups.notify.noCharacter"] = "У этого игрока нет активного персонажа.",

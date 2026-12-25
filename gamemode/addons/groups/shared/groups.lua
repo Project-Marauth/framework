@@ -84,6 +84,21 @@ function marauth.groups:GetByCharID(charID)
     return out
 end
 
+--- Counts the groups a character leads.
+---@realm shared
+---@param charID number Character id.
+---@return number count
+function marauth.groups:GetLedCount(charID)
+    local count = 0
+    for _, group in pairs(self.stored) do
+        if ( group:IsLeader(charID) ) then
+            count = count + 1
+        end
+    end
+
+    return count
+end
+
 --- Resolves an alignment id to its registry entry, or nil.
 ---@realm shared
 ---@param id string Alignment id.
