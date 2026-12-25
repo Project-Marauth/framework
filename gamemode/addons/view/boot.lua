@@ -8,5 +8,6 @@ ADDON.author = "riggs9162"
 --- First-person camera and viewmodel motion. Every layer adds into one six-scalar camera frame and one six-scalar weapon frame once per frame in `Think`; the camera frame is applied in `CalcView`, the weapon frame through the animation service's `MarauthAdjustViewModelView` extension point. Run `marauth_view` in the console for a live readout of every channel.
 ---@field camera table The composed camera frame: `forward`, `right`, `up` in units, `pitch`, `yaw`, `roll` in degrees.
 ---@field weapon table The composed viewmodel frame, in the weapon's own axes.
+---@field style MarauthViewStyle How the viewer's body differs from a person's, empty for people. See `marauth.view:UpdateStyle`.
 ---@field springs table<string, table> Every impulse spring by name, each `{ value, velocity }`.
 marauth.view = marauth.view or {}

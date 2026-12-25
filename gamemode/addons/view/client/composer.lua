@@ -28,6 +28,8 @@ local function ResetFrame(frame)
     frame.roll = 0
 end
 
+marauth.view.style = marauth.view.style or {}
+
 marauth.view.camera = { forward = 0, right = 0, up = 0, pitch = 0, yaw = 0, roll = 0 }
 marauth.view.weapon = { forward = 0, right = 0, up = 0, pitch = 0, yaw = 0, roll = 0 }
 
@@ -286,6 +288,25 @@ function marauth.view:ClampToGeometry(origin, offset)
     return offset * result.Fraction
 end
 
+---@class MarauthViewStyle
+--- How a body that is not a person's moves the camera. Every field is optional and falls back to the ordinary tuning.
+---@field gaitSlow? table Stride profile at a walk, shaped like `MARAUTH_CONFIG_VIEW_GAIT_SLOW`.
+---@field gaitFast? table Stride profile at a run.
+---@field strideSlow? number Seconds between footfalls at a walk.
+---@field strideFast? number Seconds between footfalls at a run.
+---@field stepScale? number How hard a footfall drops the frame, 1 being a person.
+---@field breathScale? number How deep the breathing is, 1 being a person.
+---@field swayScale? number How far the frame wanders while standing, 1 being a person.
+
+--- Asks the `MarauthGetViewStyle` hook whether the viewer's body moves differently from a person's. A listener returns a `MarauthViewStyle`, and should return the same table each time because this runs every frame.
+---@realm client
+---@param client Player The viewer.
+function marauth.view:UpdateStyle(client)
+    local style = hook.Run("MarauthGetViewStyle", client)
+
+    self.style = istable(style) and style or {}
+end
+
 --- Advances the whole stack by one frame, at most once a frame. The order is load-bearing throughout: the body is read before anything consults it, every spring is stepped before anything reads its value, the gaze lock runs after the other camera layers because it answers the translation they have already agreed on, and the camera is scaled and clamped **before** the weapon is built: the weapon resists the camera's motion, so it has to resist the motion that will actually be applied rather than the one that was asked for. The camera-animation layer samples rendered viewmodel bones separately and is deliberately **not** summed into the six scalars, because it is a rotation rather than an offset: it is applied in `CalcView` by turning the view around its own axes, which is the only composition that survives an authored move of more than a degree or two at a pitch other than level.
 ---@realm client
 function marauth.view:Advance()
@@ -305,6 +326,7 @@ function marauth.view:Advance()
         return
     end
 
+    self:UpdateStyle(client)
     self:UpdateBody(client, delta)
     self:AdvanceNoise(delta)
 
@@ -330,6 +352,9 @@ function marauth.view:Advance()
     self:ApplyInertia()
     self:ApplyPitchLag()
     self:ApplyImpulses()
+
+    hook.Run("MarauthAddViewMotion", client, delta)
+
     self:ApplyGazeLock()
 
     self:ScaleFrame(self.camera, self:GetStrength())

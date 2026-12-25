@@ -56,7 +56,7 @@ end
 ---@param bSecondFoot boolean Whether this footfall is the second of the gait cycle.
 function marauth.view:Footfall(bSecondFoot)
     local body = self.body
-    local weight = body.gaitWeight * self:GetStrideStrength() * Lerp(body.sights, 1, 0.5)
+    local weight = body.gaitWeight * self:GetStrideStrength() * Lerp(body.sights, 1, 0.5) * ( self.style.stepScale or 1 )
     if ( weight <= 0 ) then return end
 
     local fraction = body.fraction

@@ -90,7 +90,8 @@ function marauth.view:ApplyBreath()
     local wave = math.sin(self.rhythm.breath * 2 * math.pi)
     local depth = ( 1 + body.exertion * MARAUTH_CONFIG_VIEW_EXERTION_DEPTH_SCALE + ( 1 - body.stamina ) * MARAUTH_CONFIG_VIEW_SPENT_DEPTH_SCALE ) *
         Lerp(body.gaitWeight, 1, MARAUTH_CONFIG_VIEW_BREATH_MOVING_SCALE) *
-        Lerp(body.hold, 1, MARAUTH_CONFIG_VIEW_HOLD_BREATH_SCALE)
+        Lerp(body.hold, 1, MARAUTH_CONFIG_VIEW_HOLD_BREATH_SCALE) *
+        ( self.style.breathScale or 1 )
 
     self:Add(
         wave * MARAUTH_CONFIG_VIEW_BREATH_FORWARD * depth,
@@ -106,7 +107,7 @@ end
 ---@realm client
 function marauth.view:ApplySway()
     local body = self.body
-    local weight = ( 1 - body.gaitWeight ) * Lerp(body.hold, 1, MARAUTH_CONFIG_VIEW_HOLD_SWAY_SCALE)
+    local weight = ( 1 - body.gaitWeight ) * Lerp(body.hold, 1, MARAUTH_CONFIG_VIEW_HOLD_SWAY_SCALE) * ( self.style.swayScale or 1 )
 
     if ( body.bNoclip ) then
         weight = MARAUTH_CONFIG_VIEW_NOCLIP_SWAY
