@@ -128,12 +128,6 @@ The original definitions are shipped in `tools/hammer/instructor.fgd`. Include t
 
 `ShowHint` may name a player recipient. Invalid named recipients are rejected rather than broadcast. Activator-only hints and activator-specific captions remain private to their intended recipient. `info_target_instructor_hint` provides a map target; native entity implementations are checked before scripted fallbacks are registered. Existing native hints are bridged through map I/O interception.
 
-## Validation and remaining live checks
-
-Local, ignored GLua validation covers the original lesson file, duplicate event alternatives, malformed syntax, all instance policies, scoped actions, priorities/locks, learning/persistence, recipient isolation, map keyvalues/I/O, declared convars, guide registration and role gates, forged checklist completion, reward-safe restarts, and obsolete-hook removal. The current suite passes 205 assertions in an isolated environment inside GMod's GLua runtime. It does not mutate live player progress.
-
-Both styles were visually inspected in isolated client previews, including render-target captures at 1920?1080 and 1280?960; the original 57-icon atlas loaded successfully. The Marauth painter follows the crafting advancement cinematic, with animated rules, staggered DIN titles, soft shadows, wrapped details, and a separated binding prompt. Full client/server gameplay completion, actual database reconnect durability, moving/offscreen targets, panel targeting, controller hardware, and scanner transitions remain live acceptance checks. The available bridge has an HL2RP schema client and no attached server realm. Fresh client/server loading of the new files and reconnect/hot-reload lifecycle behavior also need live acceptance; isolated validation covers those state transitions without a database. No production deployment or restart was performed.
-
 ## Attribution
 
 The original instructor implementation and assets are by Valve Corporation; upstream source carries `Copyright © 1996-2008, Valve Corporation, All rights reserved.` The SDK 2013 reference integration is maintained in the supplied kolessios repository. Original lesson, texture, material, and FGD files retain their upstream contents. The GLua integration uses Marauth's loader, networking, character persistence, options, typography, and rendering facilities.

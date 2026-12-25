@@ -72,26 +72,3 @@ A timed policy declares `actions`, `CanOperate(client, station)`, `CanStart(clie
 The HL2RP adapter uses these contracts for shipment extraction, machine material/fuel intake, manufacturing, packaging and delivery. Machine input and fuel consumption happen only after a clear product output exists. Packaging transfers the schema's contents manifest before clearing its batch. The schema keeps workforce duration scaling, role checks, cues and diagnostics.
 
 Physical factory stock, fuel, cargo and delivery records retain the existing runtime behavior. They are not durable recipe jobs. Factory delivery reward calls remain schema-owned and retain their existing payout behavior; the new neutral validation helpers do not make those world-entity rewards a database transaction.
-
-## Validation and practical limits
-
-`tools/tests/crafting_ecosystem.lua` runs in an isolated GLua environment. It covers repair restrictions, preparation and salvage grants, per-row meals, extra-level gating, portable tool ownership, shared stock contention and replenishment, failure publication, 100 `BUSY` rejections through the actual exchange method, deferred broken-equipment release, production reservations, blocked output and loot ordering.
-
-`tools/tests/industrial_ecosystem.lua` runs on the server using transient production entities and physical cargo. It retrieves and docks shipments, extracts materials, fills a real machine batch, checks blocked-output preservation, manufactures products, packages a manifest and delivers it once with zero credits or civic points. It restores the temporary output/courier/sound adapters and removes test entities even when an assertion fails. It requires a map machine as the origin for clear output-volume probes.
-
-`tools/tests/crafting_map_routes.lua` is a read-only City 24 layout audit. It resolves model mappings, explicit loot types and per-container overrides, then distinguishes current physical loot witnesses from the captured builder fixture. It walks directed player-navmesh adjacency from resource area 20, samples nearby standing positions within the actual loot interaction distances, and reports portal witnesses between the resource area, weapon bench and preparation table. It also reports current closed and locked doors without opening them or evaluating a character's access.
-
-The current fixture contains 160 captured builder placements plus 52 hardcoded placements: 212 total, with 154 civilian economy sources after excluding Combine containers, corpses and fish cages. The debug map currently has only the 52 hardcoded physical witnesses. The audit must keep these counts separate; those debug witnesses alone do not represent the authored economy. Captured positions are checked against existing world geometry without spawning their container models.
-
-In the checked map, the authored civilian sample found 130 points in the resource area's directed navmesh component, nine in other components and fifteen without a clear sampled standing point. The captured builder portion accounts for 97, five and two respectively. These are conservative sampling results: a missing sample does not prove a player cannot reach a container. Both representative station routes have adjacency witnesses, while standing-hull portal traces encounter doors, benches or world geometry. They do not verify a complete civilian walkthrough or the four-hour/twelve-hour economy targets. Navmesh direction, crouching, jumps, ladders, role permissions and mutable doors require separate player validation.
-
-These checks do not exercise player inventory SQL with a real character, workforce role transitions during a live timed action, carrying controls, multiplayer latency, rendered factory cues, or MySQL disconnect/recovery. The isolated timer tests and physical factory regression complement a normal operator walkthrough; they do not replace it.
-
-To run a test in the server GLua console or MCP, compile its `GAME` path and execute the returned function:
-
-```lua
-local path = "gamemodes/marauth/tools/tests/crafting_ecosystem.lua"
-local chunk = CompileString(assert(file.Read(path, "GAME")), path, false)
-assert(isfunction(chunk), chunk)
-return chunk()
-```

@@ -30,7 +30,7 @@ Windows-only and nobody should need it to run a server.
    rather than by register, so a constant that moves only moves in one place.
 3. End with `Finish(col, i.uv, mask)` so the shader honours the layer's tint and edge fade.
 4. Build, then register it from Lua with `marauth.hud:RegisterShader` and bind a layer to it. See
-   [.claude/hud-shaders.md](../../.claude/hud-shaders.md).
+   [HUD layers](../../manuals/06-ui-and-hud.md#hud-layers).
 
 ## Geometry rules
 
@@ -41,15 +41,6 @@ preserving the centre's proportions. Curved outer edges can leave transparent sp
 Pinning only the four edge midpoints is insufficient: negative curvature still crops corner text.
 
 Screen-space radius calculations must also account for aspect ratio.
-
-The local-only `warp_probe.py` is excluded from Git and requires an existing development copy. It replays the warp math in numpy and reports exactly that: where each screen edge lands in
-the source, what fraction of the screen samples off it, and the local x/y scale ratio (1.0 means circles
-stay circles). Run it before and after touching any warp, and keep the rejected radial formulation in it
-as the counter-example.
-
-```powershell
-python tools/shaders/warp_probe.py
-```
 
 ## Constraints worth knowing
 
