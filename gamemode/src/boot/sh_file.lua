@@ -1009,7 +1009,7 @@ function marauth.util:EnsureDataDir(path)
     end
 end
 
--- Adapted and borrowed from Nutscript, tool inclusion has been borrowed from Helix. https://github.com/NutScript/NutScript/blob/1.2-stable/gamemode/core/libs/sh_plugin.lua#L112 https://github.com/NebulousCloud/helix/blob/master/gamemode/core/libs/sh_plugin.lua#L192
+-- Adapted from NutScript, with the tool inclusion from Helix (both MIT, see THIRD_PARTY_NOTICES.md). https://github.com/NutScript/NutScript/blob/1.2-stable/gamemode/core/libs/sh_plugin.lua#L112 https://github.com/NebulousCloud/helix/blob/master/gamemode/core/libs/sh_plugin.lua#L192
 
 -- Entity realm prefixes (sh_/cl_/sv_) stripped from folder or file names before they become the registered class name.
 local ENTITY_REALM_PREFIXES = { "sh_", "cl_", "sv_" }

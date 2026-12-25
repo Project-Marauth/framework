@@ -1,4 +1,4 @@
--- Adapted and borrowed from Helix. https://github.com/NebulousCloud/helix/blob/master/gamemode/core/meta/sh_tool.lua
+-- Adapted from Helix (MIT, see THIRD_PARTY_NOTICES.md). https://github.com/NebulousCloud/helix/blob/master/gamemode/core/meta/sh_tool.lua
 
 ---@class marauth.tool
 --- Tool service: registers Sandbox-style `gmod_tool` tool modes and provides their shared metatable.

@@ -26,18 +26,23 @@ without any warranty.
 
 Some bundled material belongs to others and keeps its own terms instead:
 
+- Code from Helix, NutScript, the Parallax Framework and Mantle is listed with its licences in the
+  [third-party notices](THIRD_PARTY_NOTICES.md).
 - The third-party libraries in `gamemode/src/external` belong to their authors, as credited in the
-  files that carry a notice.
-- The `base_*`, `edit_*` and `gmod_*` entities in `entities/entities` come from Garry's Mod and
+  files. `cl_outline.lua` (WardenPotato and ShadowBonnieRUS) and `cl_scrcache.lua` (Srlion and
+  Winkarst) were published without a licence.
+- The `base_*`, `edit_*` and `gmod_*` entities in `entities/entities`, and the tools, weapons and
+  menu code in `gamemode/addons/spawnmenu` that are ported from Sandbox, come from Garry's Mod and
   belong to Facepunch Studios.
-- The zones addon contains Parallax Framework code; see its [notice](gamemode/addons/zones/NOTICE.md).
+- `gamemode/addons/spawnmenu/shared/rubat_extended_spawnmenu.lua` is the Extended Spawnmenu addon by
+  Robotboy655.
 - The instructor lessons, textures and map definitions are Valve's; see the
   [attribution](gamemode/addons/tutorials/INSTRUCTOR.md#attribution).
 - The [nameplate](content/materials/marauth/icons/nameplates/LICENSE.txt) and
   [requirement](content/materials/marauth/icons/requirements/LICENSE.txt) icons list their sources
   and licences beside the files.
 - The fonts in `content/resource/fonts` and `tools/wiki/assets/fonts` belong to their publishers.
-- `tools/shaders/bin/ShaderCompile.exe` is a third-party tool; see the
+- `tools/shaders/bin/ShaderCompile.exe` is a third-party tool by SCell555; see the
   [shader notes](tools/shaders/README.md).
 
 ## Documentation wiki
