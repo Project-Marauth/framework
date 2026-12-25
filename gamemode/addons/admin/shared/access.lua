@@ -187,7 +187,7 @@ end
 ---@return string message
 function marauth.admin.access:GetMessage(reason, entry)
     local messages = istable(MARAUTH_CONFIG_ACCESS_MESSAGES) and MARAUTH_CONFIG_ACCESS_MESSAGES or {}
-    local message = messages[reason]
+    local message = marauth.language:Translate(messages[reason])
 
     if ( !isstring(message) or message == "" ) then
         message = marauth.language:Get("admin.shared.access.message.default")
