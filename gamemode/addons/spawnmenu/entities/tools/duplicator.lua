@@ -231,7 +231,7 @@ if ( SERVER ) then
         local chunk = net.ReadData(net.ReadUInt(16))
         local finalName = net.ReadString()
 
-        if ( !marauth.util:IsValidPlayer( client ) ) then return end
+        if ( !marauth.util:IsValidPlayer( client ) or !client:HasPrivilege( MARAUTH_PRIV_TOOLGUN ) ) then return end
         if ( !isnumber( part ) or !isnumber( total ) or !isnumber( size ) ) then return end
         if ( !isstring( chunk ) or size > DUPE_SEND_SIZE ) then return end
 
@@ -265,9 +265,15 @@ if ( SERVER ) then
 
         if ( part != total ) then return end
 
-        local data = table.concat( client.CurrentDupeBuffer, "", 1, total )
+        local buffer = client.CurrentDupeBuffer
         client.CurrentDupeBuffer = nil
         client.CurrentDupeBufferSize = nil
+
+        for i = 1, total do
+            if ( !buffer[ i ] ) then return end
+        end
+
+        local data = table.concat( buffer, "", 1, total )
 
         client.LastDupeArm = CurTime() + 1
 
