@@ -25,7 +25,7 @@ Path to zig.exe for the Linux builds. Defaults to zig on PATH; the Linux targets
 Optional garrysmod folder; the Windows builds are copied into its lua/bin.
 
 .EXAMPLE
-./build.ps1 -Headers D:\Github\garrysmod_common -Install "S:\Garry's Mod Servers\project-resilience\garrysmod"
+./build.ps1 -Headers C:\garrysmod_common -Install "C:\gmodserver\garrysmod"
 #>
 param(
     [string]$Headers = $env:GARRYSMOD_COMMON,

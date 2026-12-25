@@ -10,7 +10,7 @@ By default, player interactions smoothly center the face and reduce FOV by 20% w
 
 ## Player preferences
 
-Every value above is a default. `libraries/sh_options.lua` registers the menu's preferences under the **Interaction Menu** category of the settings tab, as `entityMenu.<key>` options. The menu snapshots them into `panel.preferences` when it opens, so a change applies to the next menu. The exception is the scale, which rebuilds the `marauth.entity_menu.command` face straight away. The `marauth.entity_menu.action` face keeps its fixed size because other screens draw with it.
+Every value above is a default. `gamemode/src/services/entity_menu/sh_options.lua` registers the menu's preferences under the **Interaction Menu** category of the settings tab, as `entityMenu.<key>` options. The menu snapshots them into `panel.preferences` when it opens, so a change applies to the next menu. The exception is the scale, which rebuilds the `marauth.entity_menu.command` face straight away. The `marauth.entity_menu.action` face keeps its fixed size because other screens draw with it.
 
 | Key | Setting | Default |
 | --- | --- | --- |

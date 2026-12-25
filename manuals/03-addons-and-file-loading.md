@@ -85,7 +85,7 @@ The loader registers every class in `entities/` for you. A class is either one f
 Outside the addon loader, load files through `marauth.util:Include(path, realm)`, never through `include` or `AddCSLuaFile`:
 
 ```lua
-marauth.util:Include("marauth/gamemode/src/sh_util.lua")
+marauth.util:Include("marauth-myschema/gamemode/src/core/sh_colors.lua")
 ```
 
 `marauth.util:IncludeDirectory(directory, fromLua, toSkip)` walks a folder depth first, with `toSkip` keyed by exact name. Each include is wrapped in `pcall`, so one broken file logs a warning and the boot carries on. See [marauth.util](../libraries/marauth/util.md) for signatures.

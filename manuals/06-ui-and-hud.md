@@ -36,7 +36,7 @@ A panel scoped to one subsystem or addon stays with it. Only generic pieces such
 
 ## Menu tabs
 
-The F1 tabs (Help, Admin, Tutorials, Settings and Progression) are built from `marauth.kit`, so they share one sub-tab strip, one type scale, one set of buttons and rows, and one motion language. Build new tab UI from these pieces, not raw Derma. The main parts are `marauth.kit.shell` (the sub-tab strip and pages in one centred column), `marauth.kit.page` (a scrolling page with builders such as `Section`, `Row` and `Action`), `marauth.kit.split` (a list beside a detail that folds to one column when narrow) and the controls and dialogs such as `kit.Modal` and `kit.Confirm`. The full reference is in the repo's `.claude/menu-kit.md`.
+The F1 tabs (Help, Admin, Tutorials, Settings and Progression) are built from `marauth.kit`, so they share one sub-tab strip, one type scale, one set of buttons and rows, and one motion language. Build new tab UI from these pieces, not raw Derma. The main parts are `marauth.kit.shell` (the sub-tab strip and pages in one centred column), `marauth.kit.page` (a scrolling page with builders such as `Section`, `Row` and `Action`), `marauth.kit.split` (a list beside a detail that folds to one column when narrow) and the controls and dialogs such as `kit.Modal` and `kit.Confirm`.
 
 ## HUD layers
 
