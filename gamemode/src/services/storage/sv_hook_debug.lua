@@ -1,8 +1,18 @@
 --- Server-side diagnostic concommands for the storage subsystem. Run on the server console (or RCON) to inspect what the binding sweep actually saw.
 ---@realm server
 
+--- Whether a caller may run the storage diagnostics: the server console always, a player only with the storage admin privilege.
+---@realm server
+---@param client Player|nil The caller, or an invalid player for the server console.
+---@return boolean bAllowed
+local function canDebug(client)
+    return !IsValid(client) or client:HasPrivilege(MARAUTH_PRIV_STORAGE_ADMIN)
+end
+
 -- Reports the entity the calling admin is looking at (or the first player if run from console), plus the nearest registered binding entry within a generous tolerance. Useful when a configured Vec3 isn't producing a stamped entity.
 concommand.Add("marauth_storage_debug", function(client)
+    if ( !canDebug(client) ) then return end
+
     local mapName = game.GetMap()
     local bindings = marauth.storage.entityBindings[mapName] or {}
 
@@ -68,6 +78,8 @@ end, nil, "Print storage binding diagnostics for the current map.")
 
 -- Re-runs the per-map binding sweep. Useful after a Lua hot reload (which doesn't re-fire InitPostEntity) or after a console-side schema change.
 concommand.Add("marauth_storage_rebind", function(client)
+    if ( !canDebug(client) ) then return end
+
     marauth.storage:BindEntitiesForMap(game.GetMap())
     marauth.util:Print("[Storage Debug] re-ran BindEntitiesForMap")
 
@@ -78,6 +90,8 @@ end, nil, "Re-run the storage binding sweep for the current map.")
 
 -- Lists every door-class entity in the map plus its position. Handy when you want to copy a Vec3 into the binding list and the door class isn't the one you expected.
 concommand.Add("marauth_storage_list_doors", function(client)
+    if ( !canDebug(client) ) then return end
+
     local count = 0
     for i = 1, #MARAUTH_STORAGE_DEFAULT_CLASSES do
         local class = MARAUTH_STORAGE_DEFAULT_CLASSES[i]
